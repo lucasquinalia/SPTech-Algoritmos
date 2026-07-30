@@ -3,29 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Agenda Semanal</title>
 </head>
 <body>
-    
+    <p>Agenda Semanal:</p>
+    <p id="p_agenda"></p>
 </body>
 </html>
+<script>
+    let agenda = [
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Estudar','Estudar','Estudar','Almoço','Estudar','Estudar','Transporte','Livre','Livre','Livre','Trabalho','Trabalho','Transporte','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Estudar','Estudar','Estudar','Almoço','Estudar','Estudar','Transporte','Livre','Livre','Livre','Trabalho','Trabalho','Transporte','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Estudar','Estudar','Estudar','Almoço','Estudar','Estudar','Transporte','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Estudar','Estudar','Estudar','Almoço','Estudar','Estudar','Transporte','Livre','Livre','Livre','Livre','Trabalho','Livre','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Estudar','Estudar','Estudar','Almoço','Estudar','Estudar','Transporte','Livre','Trabalho','Trabalho','Transporte','Livre','Livre','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Transporte','Livre','Trabalho','Trabalho','Trabalho','Trabalho','Almoço','Trabalho','Trabalho','Transporte','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre'],
+        ['Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Dormir','Livre','Livre','Trabalho','Trabalho','Almoço','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre','Livre'],
+    ];
 
-3. Agenda Semanal
+    let dias = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+    let atividades = [];
+    let contagem = [];
+    let mais_comum = 0;
 
-Crie uma matriz chamada agenda onde:
+    p_agenda.innerHTML = ``;
 
-    As linhas representam os dias da semana
-    As colunas representam horários
+    for (let i = 0; i < agenda.length; i++) {
+        p_agenda.innerHTML += `<b>${dias[i]}:</b>`;
+        for (let j = 0; j < agenda[i].length; j++) {
+            if (atividades.includes(agenda[i][j])) {
+                let indice = atividades.indexOf(agenda[i][j]);
+                contagem[indice] += 1;
+            } else {
+                atividades.push(agenda[i][j]);
+                contagem.push(1);
+            }
 
-Preencha a matriz com compromissos como:
+            if (j == agenda[i].length - 1) {
+                p_agenda.innerHTML += ` ${agenda[i][j]}<br>`;
+            } else {
+                p_agenda.innerHTML += ` ${agenda[i][j]} |`;
+            }
+        }
+    }
 
-    "Estudar"
-    "Trabalho"
-    "Academia"
-    "Livre"
+    for (let i = 0; i < contagem.length; i++) {
+        if (contagem[mais_comum] < contagem[i]) {
+            mais_comum = i;
+        }
+    }
 
-Exiba toda a agenda formatada na tela e informe:
-
-    Quantos horários estão livres
-    Qual atividade aparece mais vezes
-
+    p_agenda.innerHTML += `<br><br>A quantidade de horários livres é: ${contagem[atividades.indexOf(`Livre`)]}`;
+    p_agenda.innerHTML += `<br>A atividade que aparece mais vezes é: ${atividades[mais_comum]} (${contagem[mais_comum]} vezes)`;
+</script>

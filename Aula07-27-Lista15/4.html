@@ -3,21 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Soma de Valores da Matriz</title>
 </head>
 <body>
-    
+    <p>A soma de todos os elementos é: <span id="spn_soma"></span></p>
+    <p>A média dos valores é: <span id="spn_media"></span></p>
+    <p>O maior número da matriz é: <span id="spn_maior"></span></p>
 </body>
 </html>
+<script>
+    let nums = [[25,8,93],[21,6,5],[13,8,1]];
 
-4. Soma de Valores da Matriz
+    let soma = 0;
+    let contagem = 0;
+    let indice_maior = [0,0];
 
-Crie uma matriz numérica 3x3 contendo números inteiros. Utilize laços de repetição para calcular e exibir:
-
-    A soma de todos os elementos
-    A média dos valores
-    O maior número da matriz
-
-DESAFIO:
-
-Tente resolver esse exercício com apenas 2 for (primeiro resolva como conseguir, depois tente fazer esse desafio).
+    for (let i = 0; i < nums.length; i++) {
+        for (let j = 0; j < nums[i].length; j++) {
+            soma += nums[i][j];
+            contagem++;
+            
+            if (nums[indice_maior[0]][indice_maior[1]] < nums[i][j]) {
+                indice_maior[0] = i;
+                indice_maior[1] = j; 
+            }
+        }
+    }
+    
+    spn_soma.innerHTML = soma;
+    spn_media.innerHTML = (soma / contagem).toFixed(2);
+    spn_maior.innerHTML = nums[indice_maior[0]][indice_maior[1]];
+</script>

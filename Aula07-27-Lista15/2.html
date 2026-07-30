@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tabuleiro de Jogo</title>
 </head>
 <body>
-    
+    <p>Tabuleiro:</p>
+    <p id="p_tabuleiro"></p>
 </body>
 </html>
+<script>
+    let tabuleiro = [['O','O','X','O','O'],['X','O','O','O','X'],['O','O','X','O','O'],['X','O','O','O','X'],['O','O','X','O','O']];
 
-2. Tabuleiro de Jogo
+    p_tabuleiro.innerHTML = ``;
 
-Crie uma matriz 5x5 chamada tabuleiro. Preencha a matriz utilizando:
-
-    "X" para representar obstáculos
-    "O" para representar espaços livres
-
-Exiba o tabuleiro formatado na tela utilizando um for.
-
-Exemplo:
-
-O O X O O
-X O O O X
-O O X O O
-
+    for (let i = 0; i < tabuleiro.length; i++) {
+        for (let j = 0; j < tabuleiro[i].length; j++) {
+            if (j == tabuleiro[i].length - 1) {
+                p_tabuleiro.innerHTML += `${tabuleiro[i][j]}<br>`;
+            } else {
+                p_tabuleiro.innerHTML += `${tabuleiro[i][j]} `;
+            }
+        }
+    }
+</script>

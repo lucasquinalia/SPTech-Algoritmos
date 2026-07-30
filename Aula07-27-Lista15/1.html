@@ -3,16 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mapa de Assentos do Cinema</title>
 </head>
 <body>
-    
+    <p>Mapa de assentos do cinema:</p>
+    <p id="p_mapa"></p>
 </body>
 </html>
-1. Mapa de Assentos do Cinema
+<script>
+    let cinema = [['Livre','Ocupado','Livre','Livre'],['Ocupado','Ocupado','Livre','Livre'],['Ocupado','Livre','Livre','Ocupado']];
 
-Crie uma matriz chamada cinema representando os assentos de uma sala com 3 linhas e 4 colunas. Utilize os valores "Livre" e "Ocupado" para representar os assentos. Percorra a matriz e exiba todos os assentos na tela no seguinte formato:
+    p_mapa.innerHTML = ``;
 
-Linha 1: Livre | Ocupado | Livre | Livre
-Linha 2: Ocupado | Ocupado | Livre | Livre
-
+    for (let i = 0; i < cinema.length; i++) {
+        p_mapa.innerHTML += `Linha ${i + 1}:`;
+        for (let j = 0; j < cinema[i].length; j++) {
+            if (j == cinema[i].length - 1) {
+                p_mapa.innerHTML += ` ${cinema[i][j]}<br>`;
+            } else {
+                p_mapa.innerHTML += ` ${cinema[i][j]} |`;
+            }
+        }
+    }
+</script>
