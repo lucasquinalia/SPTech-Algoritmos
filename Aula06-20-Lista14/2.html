@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>Nome do documento:</p>
+    <input type="text" id="ipt_doc">
+    <p>Número de páginas:</p>
+    <input type="text" id="ipt_pag">
+    <br><br>
+    <button onclick="enviar()">Enviar para Impressora</button>
+    <br><br>
+    <button onclick="imprimir()">Imprimir Próximo</button>
+    <p>Fila de impressão</p>
+    <p id="p_fila"></p>
+    <p>Documentos impressos</p>
+    <p id="p_documentos"></p>
+</body>
+
+</html>
+<script>
+    let fila = [];
+    let impressos = [];
+
+    function enviar() {
+        let documento = ipt_doc.value;
+        let paginas = Number(ipt_pag.value);
+
+        if (documento == `` || paginas == ``) {
+            alert(`Todos os campos devem ser preenchidos!`);
+        } else if (paginas < 1) {
+            alert(`O documento deve possuir pelo menos uma página!`);
+        } else {
+            let impressao = {
+                "documento": documento,
+                "paginas": paginas
+            }
+
+            fila.push(impressao);
+
+            alert(`Documento "${documento}" adicionado à fila (${paginas} páginas)`);
+
+            atualizar(p_fila, fila);
+        }
+    }
+
+    function imprimir() {
+        if (fila.length < 1) {
+            alert(`Nenhum documento na fila de impressão.`);
+        } else {
+            let impressao = fila.shift();
+            impressos.push(impressao);
+
+            alert(`Imprimindo: "${impressao.documento}" (${impressao.paginas} páginas). Documentos restantes: ${fila.length}.`);
+
+            atualizar(p_fila, fila);
+            atualizar(p_documentos, impressos);
+        }
+    }
+
+    function atualizar(elemento, lista) {
+        elemento.innerHTML = ``;
+
+        lista.forEach((element, index) => {
+            elemento.innerHTML += `Documento "${lista[index].documento}" (${lista[index].paginas} páginas)<br>`;
+        });
+    }
+</script>

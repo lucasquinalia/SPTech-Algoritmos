@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<script>
+    let pilha = [];
+
+    pilha.push("Prato 1");
+    pilha.push("Prato 2");
+    pilha.push("Prato 3");
+
+    console.log(pilha);
+
+    while (pilha.length > 0) {
+        let proximo = pilha.pop();
+        console.log("Lavando " + proximo);
+    }
+
+    console.log(pilha);
+</script>

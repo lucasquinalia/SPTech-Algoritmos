@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>Insira o nome do cliente:</p>
+    <input type="text" id="ipt_cliente">
+    <button onclick="entrar()">Entrar na Fila</button>
+    <button onclick="chamar()">Chamar Próximo</button>
+    <p>Fila atual:</p>
+    <p id="p_fila"></p>
+    <p>Clientes atendidos:</p>
+    <p id="p_historico"></p>
+</body>
+
+</html>
+<script>
+    let fila = [];
+
+    function entrar() {
+        let cliente = ipt_cliente.value;
+
+        if (cliente == '') {
+            alert('Preencha o nome do cliente!');
+        } else {
+            fila.push(cliente);
+
+            `${cliente} entrou na fila. Posição: ${fila.length}`;
+
+            atualizar();
+        }
+    }
+
+    function chamar() {
+        if (fila.length == 0) {
+            p_fila.innerHTML = `Não há clientes na fila.`
+        } else {
+            let proximo = fila.shift()
+
+            alert(`Chamando: ${proximo}. Restam ${fila.length} pessoa(s) na fila`);
+
+            p_historico.innerHTML += `Cliente ${proximo} já atendido.<br>`;
+            atualizar();
+        };
+    }
+
+    function atualizar() {
+        p_fila.innerHTML = '';
+        fila.forEach((element, index) => {
+            p_fila.innerHTML += `O cliente ${element} está na posição ${index + 1}<br>`;
+        });
+    }
+</script>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Dois Números que Somam um Alvo</h1>
+    <p>Adicione um número:</p>
+    <input type="text" id="ipt_numero">
+    <br><br>
+    <button onclick="adicionar()">Adicionar</button>
+    <p>Adicione o valor alvo</p>
+    <input type="text" id="ipt_alvo">
+    <br><br>
+    <button onclick="encontrar()">Encontrar Par</button>
+    <p id="p_resultado"></p>
+</body>
+</html>
+<script>
+    let numeros = {};
+
+    function adicionar() {
+        let numero = Number(ipt_numero.value);
+
+        numeros[numero] = {};
+    }
+
+    function encontrar() {
+        let alvo = Number(ipt_alvo.value);
+        
+        let chaves = Object.keys(numeros);
+        
+        let par = 0;
+
+        let encontrou = false;
+
+        for(let i = 0; i < chaves.length; i++) {
+            par = alvo - chaves[i];
+
+            if (par in numeros) {
+                p_resultado.innerHTML = `Par de números encontrado: ${chaves[i]} e ${par}`;
+                encontrou = true;
+                return;
+            }
+        }
+
+        if (!encontrou) {
+            p_resultado.innerHTML = `Nenhum par encontrado!`;
+        }
+    }
+</script>

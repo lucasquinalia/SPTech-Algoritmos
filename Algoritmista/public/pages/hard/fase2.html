@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 2 - Centro de Distribuição Automatizado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ead9e1 0%, #d6a1ac 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ead9e1 0%, #d6a1ac 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #c98a95;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #c98a95;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #c98a95;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #c98a95;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #f4e7ea;
+            border-left: 4px solid #c98a95;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #c8b7bd;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #b9a4ab;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(201, 138, 149, 0.25);
+        }
+
+        .btn-submit {
+            background-color: #b88c97;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #a97b86;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(201, 138, 149, 0.3);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏭 Fase 2: Centro de Distribuição 🏭</h1>
+            <p>Gerencie um armazém automatizado com matrizes 3D</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado</h2>
+                <p><strong>Uma empresa de logística possui um grande centro de distribuição totalmente
+                        automatizado.</strong> O armazém é organizado em <strong>andares, corredores e
+                        prateleiras</strong>, formando uma <strong>matriz tridimensional</strong>!</p>
+                <p>Você acessará dados com: <code>armazem[andar][corredor][prateleira]</code></p>
+                <p>Deve implementar 6 funções para controlar o estoque:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>calcularTotalProdutos()</code> - Total de produtos no armazém</li>
+                    <li><code>encontrarMaiorEstoque()</code> - Posição com mais produtos</li>
+                    <li><code>contarPosicoesVazias()</code> - Quantas posições estão vazias</li>
+                    <li><code>calcularTotalPorAndar(andar)</code> - Total de um andar específico</li>
+                    <li><code>localizarPrateleirasLotadas()</code> - Prateleiras com >10 produtos</li>
+                    <li><code>gerarRelatorio()</code> - Relatório completo do armazém</li>
+                </ul>
+                <p style="margin-top: 15px; color: #c98a95;"><strong>Restrições:</strong> Não use <code>flat()</code>,
+                    <code>flatMap()</code>, <code>filter()</code>, <code>find()</code>, <code>reduce()</code> ou
+                    bibliotecas externas. Apenas loops, ifs, objetos e funções.
+                </p>
+            </div>
+
+            <div class="example">
+                <strong>Matriz de Exemplo (3D):</strong><br>
+                <code
+                    style="font-size: 0.9em;">const armazem = [<br/>&nbsp;&nbsp;[<br/>&nbsp;&nbsp;&nbsp;&nbsp;[15, 8, 0],<br/>&nbsp;&nbsp;&nbsp;&nbsp;[4, 12, 7]<br/>&nbsp;&nbsp;],<br/>&nbsp;&nbsp;[<br/>&nbsp;&nbsp;&nbsp;&nbsp;[9, 0, 3],<br/>&nbsp;&nbsp;&nbsp;&nbsp;[20, 5, 11]<br/>&nbsp;&nbsp;]<br/>];</code><br>
+                <br>
+                ✓ armazem[0][1][1] = 12 (Andar 1, Corredor 2, Prateleira 2)<br>
+                ✓ armazem[1][1][0] = 20 (Andar 2, Corredor 2, Prateleira 1)<br>
+                ✓ calcularTotalProdutos() → 94<br>
+                ✓ encontrarMaiorEstoque() → {andar: 1, corredor: 1, prateleira: 0, quantidade: 20}
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">const armazem = [
+  [
+    [15, 8, 0],
+    [4, 12, 7]
+  ],
+  [
+    [9, 0, 3],
+    [20, 5, 11]
+  ]
+];
+
+function calcularTotalProdutos() {
+  // Use 3 loops aninhados (andar, corredor, prateleira)
+  // Some todos os valores da matriz
+  // Exemplo: 15+8+0+4+12+7+9+0+3+20+5+11 = 94
+}
+
+function encontrarMaiorEstoque() {
+  // Percorra toda a matriz 3D procurando o MAIOR VALOR individual
+  // Compare cada posição (prateleira) e encontre a que tem mais produtos
+  // Exemplo: entre [15, 8, 0, 4, 12, 7, 9, 0, 3, 20, 5, 11], o maior é 20 na posição [1][1][0]
+  // Guarde a posição (andar, corredor, prateleira) do máximo
+  // Retorne {andar, corredor, prateleira, quantidade: maiorValor}
+}
+
+function contarPosicoesVazias() {
+  // Use 3 loops aninhados para percorrer toda a matriz
+  // Verifique cada posição: se valor === 0, incremente um contador
+  // Retorne o total de posições vazias
+}
+
+function calcularTotalPorAndar(andar) {
+  // Receba o número do andar
+  // Some todos os produtos daquele andar
+}
+
+function localizarPrateleirasLotadas() {
+  // Use 3 loops para percorrer toda a matriz
+  // Verifique se cada prateleira tem mais de 10 produtos
+  // Se sim, adicione {andar, corredor, prateleira} em um vetor
+  // Retorne o vetor com todas as prateleiras lotadas
+}
+
+function gerarRelatorio() {
+  // Calcule totalProdutos (usando a função já implementada)
+  // Calcule totalPosicoes (2*2*3 = 12 posições no total)
+  // Calcule posicoesVazias (usando a função já implementada)
+  // Encontre maiorQuantidade (usando a função já implementada)
+  // Calcule mediaPorPosicao (totalProdutos / totalPosicoes)
+  // Retorne {totalProdutos, totalPosicoes, posicoesVazias, maiorQuantidade, mediaPorPosicao}
+}
+</textarea>
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+                <div class="test-case">Test 1: calcularTotalProdutos() → 94</div>
+                <div class="test-case">Test 2: encontrarMaiorEstoque() → {andar: 1, corredor: 1, prateleira: 0,
+                    quantidade: 20}</div>
+                <div class="test-case">Test 3: contarPosicoesVazias() → 3</div>
+                <div class="test-case">Test 4: calcularTotalPorAndar(0) → 46</div>
+                <div class="test-case">Test 5: calcularTotalPorAndar(1) → 48</div>
+                <div class="test-case">Test 6: localizarPrateleirasLotadas() → 3 prateleiras</div>
+                <div class="test-case">Test 7: gerarRelatorio() → objeto completo</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase2_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase2_code', this.value);
+        });
+
+        function testarCodigo() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let passados = 0;
+                let falhas = [];
+
+                try {
+                    const result1 = calcularTotalProdutos();
+                    if (result1 === 94) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 1: calcularTotalProdutos() retornou ${result1}, esperado 94`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 1: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result2 = encontrarMaiorEstoque();
+                    if (result2 && result2.andar === 1 && result2.corredor === 1 && result2.prateleira === 0 && result2.quantidade === 20) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 2: encontrarMaiorEstoque() não retornou objeto correto`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 2: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result3 = contarPosicoesVazias();
+                    if (result3 === 2) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 3: contarPosicoesVazias() retornou ${result3}, esperado 2`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 3: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result4 = calcularTotalPorAndar(0);
+                    if (result4 === 46) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 4: calcularTotalPorAndar(0) retornou ${result4}, esperado 46`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 4: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result5 = calcularTotalPorAndar(1);
+                    if (result5 === 48) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 5: calcularTotalPorAndar(1) retornou ${result5}, esperado 48`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 5: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result6 = localizarPrateleirasLotadas();
+                    if (Array.isArray(result6) && result6.length === 4) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 6: localizarPrateleirasLotadas() não retornou 4 prateleiras lotadas, retornou ${result6.length || 'não é array'}`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 6: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result7 = gerarRelatorio();
+                    if (typeof result7 === 'object' &&
+                        result7.totalProdutos !== undefined &&
+                        result7.totalPosicoes !== undefined &&
+                        result7.posicoesVazias !== undefined &&
+                        result7.maiorQuantidade !== undefined &&
+                        result7.mediaPorPosicao !== undefined) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 7: gerarRelatorio() não retornou objeto completo`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 7: Erro - ${e.message}`);
+                }
+
+                if (falhas.length === 0) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✓ Excelente! Todos os ${passados} testes passaram!`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ ${passados}/7 testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+            }
+        }
+
+        function enviarFase() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let todosPassaram = true;
+                const testes = [
+                    () => calcularTotalProdutos() === 94,
+                    () => {
+                        const r = encontrarMaiorEstoque();
+                        return r && r.andar === 1 && r.corredor === 1 && r.prateleira === 0 && r.quantidade === 20;
+                    },
+                    () => contarPosicoesVazias() === 2,
+                    () => calcularTotalPorAndar(0) === 46,
+                    () => calcularTotalPorAndar(1) === 48,
+                    () => {
+                        const r = localizarPrateleirasLotadas();
+                        return Array.isArray(r) && r.length === 4;
+                    },
+                    () => {
+                        const r = gerarRelatorio();
+                        return typeof r === 'object' && r.totalProdutos !== undefined;
+                    }
+                ];
+
+                for (let teste of testes) {
+                    if (!teste()) {
+                        todosPassaram = false;
+                        break;
+                    }
+                }
+
+                if (todosPassaram) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = 
+                        '✓✓✓ Fase 2 Completa! Sistema do centro de distribuição funcionando perfeitamente! 🏭';
+
+                    setTimeout(() => {
+                        parent.completarFase(2);
+                        parent.window.game.closePhaseModal();
+                    }, 1500);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

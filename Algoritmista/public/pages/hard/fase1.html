@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 1 - Sistema de Monitoramento de Satélites</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #f5576c;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #f5576c;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #ffe0ec;
+            border-left: 4px solid #f5576c;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-submit {
+            background-color: #f5576c;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #d63652;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛰️ Fase 1: Monitoramento de Satélites 🛰️</h1>
+            <p>Sistema de análise de região do espaço próxima à Terra</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado</h2>
+                <p><strong>Uma agência espacial está desenvolvendo um sistema para monitorar uma região do espaço
+                        próxima à Terra.</strong> A área foi dividida em uma grade de setores representada por uma
+                    <strong>matriz bidimensional</strong>.
+                </p>
+                <p>Cada posição pode conter: <code>"L"</code> (livre), <code>"S"</code> (satélite), <code>"D"</code>
+                    (destroços) ou <code>"A"</code> (anomalia).</p>
+                <p>Você deve implementar 7 funções principais para auxiliar a agência na análise:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>contarOcorrencias(tipo)</code> - Contar elementos específicos</li>
+                    <li><code>localizarElemento(tipo)</code> - Encontrar posições de elementos</li>
+                    <li><code>verificarSetorIsolado(linha, coluna)</code> - Verificar satélites adjacentes</li>
+                    <li><code>encontrarMaiorAreaLivre()</code> - Maior sequência de setores livres</li>
+                    <li><code>calcularRiscoEspacial()</code> - Calcular risco total (D=2pts, A=5pts)</li>
+                    <li><code>gerarRelatorio()</code> - Gerar relatório completo</li>
+                    <li><code>identificarSetoresCriticos()</code> - Satélites com destroços adjacentes</li>
+                </ul>
+                <p style="margin-top: 15px; color: #ff6b6b;"><strong>Restrições:</strong> Não use <code>flat()</code>,
+                    <code>flatMap()</code>, <code>filter()</code>, <code>find()</code>, <code>reduce()</code> ou
+                    bibliotecas externas. Apenas matrizes, vetores, for, if, objetos e funções.
+                </p>
+            </div>
+
+            <div class="example">
+                <strong>Matriz de Exemplo:</strong><br>
+                <code
+                    style="font-size: 0.9em;">const espaco = [<br/>&nbsp;&nbsp;["L", "S", "L", "D"],<br/>&nbsp;&nbsp;["A", "L", "S", "L"],<br/>&nbsp;&nbsp;["L", "L", "D", "L"],<br/>&nbsp;&nbsp;["S", "L", "L", "A"]<br/>];</code><br>
+                <br>
+                ✓ contarOcorrencias("S") → 3<br>
+                ✓ localizarElemento("A") → [{linha: 1, coluna: 0}, {linha: 3, coluna: 3}]<br>
+                ✓ calcularRiscoEspacial() → 14 (2×2 destroços + 2×5 anomalias)<br>
+                ✓ encontrarMaiorAreaLivre() → 7 (maior conexão de "L"s)
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">const espaco = [
+  ["L", "S", "L", "D"],
+  ["A", "L", "S", "L"],
+  ["L", "L", "D", "L"],
+  ["S", "L", "L", "A"]
+];
+
+function contarOcorrencias(tipo) {
+  // Implemente aqui
+}
+
+function localizarElemento(tipo) {
+  // Retorne vetor com {linha, coluna}
+}
+
+function verificarSetorIsolado(linha, coluna) {
+  // Verifique se há satélite adjacente (cima, baixo, esq, dir)
+  // Retorne true se isolado, false caso contrário
+}
+
+function encontrarMaiorAreaLivre() {
+  // Encontre a maior sequência contínua de "L"s conectados (vertical e horizontal)
+}
+
+function calcularRiscoEspacial() {
+  // D = 2pts, A = 5pts
+}
+
+function gerarRelatorio() {
+  // Retorne {satelites, destrocos, anomalias, livres, riscoTotal}
+}
+
+function identificarSetoresCriticos() {
+  // Satélites com destroço adjacente
+  // Retorne vetor com {linha, coluna}
+}
+
+function simularExpansaoAnomalia() {
+  // Desafio Extra: Anomalias contaminam "L" adjacentes
+  // Retorne a nova matriz
+}
+</textarea>
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+                <div class="test-case">Test 1: contarOcorrencias("S") → 3</div>
+                <div class="test-case">Test 2: contarOcorrencias("L") → 9</div>
+                <div class="test-case">Test 3: localizarElemento("A") → 2 posições encontradas</div>
+                <div class="test-case">Test 4: verificarSetorIsolado(0, 0) → true (isolado)</div>
+                <div class="test-case">Test 5: verificarSetorIsolado(0, 1) → false (satélite adjacente)</div>
+                <div class="test-case">Test 6: calcularRiscoEspacial() → 14</div>
+                <div class="test-case">Test 7: gerarRelatorio() → objeto completo</div>
+                <div class="test-case">Test 8: identificarSetoresCriticos() → vetor de críticos</div>
+                <div class="test-case">Test 9: simularExpansaoAnomalia() → matriz expandida</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const matrizTeste = [
+            ["L", "S", "L", "D"],
+            ["A", "L", "S", "L"],
+            ["L", "L", "D", "L"],
+            ["S", "L", "L", "A"]
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase1_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase1_code', this.value);
+        });
+
+        function testarCodigo() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let passados = 0;
+                let falhas = [];
+
+                try {
+                    const result1 = contarOcorrencias("S");
+                    if (result1 === 3) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 1: contarOcorrencias("S") retornou ${result1}, esperado 3`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 1: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result2 = contarOcorrencias("L");
+                    if (result2 === 9) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 2: contarOcorrencias("L") retornou ${result2}, esperado 9`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 2: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result3 = localizarElemento("A");
+                    if (Array.isArray(result3) && result3.length === 2 &&
+                        result3[0].linha === 1 && result3[0].coluna === 0 &&
+                        result3[1].linha === 3 && result3[1].coluna === 3) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 3: localizarElemento("A") não retornou posições corretas`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 3: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result4 = verificarSetorIsolado(0, 0);
+                    if (result4 === false) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 4: verificarSetorIsolado(0, 0) retornou ${result4}, esperado false`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 4: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result5 = verificarSetorIsolado(0, 1);
+                    if (result5 === true) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 5: verificarSetorIsolado(0, 1) retornou ${result5}, esperado true`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 5: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result6 = calcularRiscoEspacial();
+                    if (result6 === 14) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 6: calcularRiscoEspacial() retornou ${result6}, esperado 14`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 6: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result7 = gerarRelatorio();
+                    if (typeof result7 === 'object' &&
+                        result7.satelites === 3 &&
+                        result7.destrocos === 2 &&
+                        result7.anomalias === 2 &&
+                        result7.livres === 9 &&
+                        result7.riscoTotal === 14) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 7: gerarRelatorio() não retornou objeto correto`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 7: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result8 = identificarSetoresCriticos();
+                    if (Array.isArray(result8) && result8.length >= 0) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 8: identificarSetoresCriticos() não retornou vetor`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 8: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result9 = simularExpansaoAnomalia();
+                    if (Array.isArray(result9) && result9.length === 4 && result9[0].length === 4) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 9: simularExpansaoAnomalia() não retornou matriz`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 9: Erro - ${e.message}`);
+                }
+
+                if (falhas.length === 0) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✓ Excelente! Todos os ${passados} testes passaram!`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ ${passados}/9 testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+            }
+        }
+
+        function enviarFase() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let todosPassaram = true;
+                const testes = [
+                    () => contarOcorrencias("S") === 3,
+                    () => contarOcorrencias("L") === 9,
+                    () => {
+                        const r = localizarElemento("A");
+                        return Array.isArray(r) && r.length === 2;
+                    },
+                    () => verificarSetorIsolado(0, 0) === false,
+                    () => verificarSetorIsolado(0, 1) === true,
+                    () => calcularRiscoEspacial() === 14,
+                    () => {
+                        const r = gerarRelatorio();
+                        return r.satelites === 3 && r.destrocos === 2 && r.anomalias === 2 && r.livres === 9 && r.riscoTotal === 14;
+                    },
+                    () => Array.isArray(identificarSetoresCriticos()),
+                    () => {
+                        const r = simularExpansaoAnomalia();
+                        return Array.isArray(r) && r.length === 4 && r[0].length === 4;
+                    }
+                ];
+
+                for (let teste of testes) {
+                    if (!teste()) {
+                        todosPassaram = false;
+                        break;
+                    }
+                }
+
+                if (todosPassaram) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = 
+                        '✓✓✓ Fase 1 Completa! Sistema de monitoramento de satélites funcionando perfeitamente! 🛰️';
+
+                    setTimeout(() => {
+                        parent.completarFase(1);
+                        parent.window.game.closePhaseModal();
+                    }, 1500);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

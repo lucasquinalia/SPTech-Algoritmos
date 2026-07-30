@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 7 - Batalha Naval</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a5a 0%, #2563eb 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description h3 {
+            color: #2563eb;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background-color: #e0f2fe;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 500px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #e8f4f8;
+            border-left: 4px solid #2563eb;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .rules-box {
+            background-color: #e0f2fe;
+            border: 2px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .rules-box strong {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>⚓ Fase 7: Batalha Naval ⚓</h1>
+            <p>Manipule coordenadas em matriz e implemente a lógica de ataque</p>
+        </div>
+
+        <div class="content">
+
+            <div class="description">
+
+                <h2>📝 Enunciado Detalhado</h2>
+
+                <p>
+                    Você foi contratado para desenvolver um sistema de <strong>Batalha Naval</strong>.
+                </p>
+
+                <p>
+                    Seu programa deve gerenciar um tabuleiro 6x6, processar ataques e validar coordenadas.
+                </p>
+
+                <h3>🌊 Estrutura do Tabuleiro</h3>
+
+                <div class="code-block">
+                    const tabuleiro = [<br>
+                    &nbsp;&nbsp;["~", "~", "N", "~", "N", "~"],<br>
+                    &nbsp;&nbsp;["N", "~", "~", "~", "~", "~"],<br>
+                    &nbsp;&nbsp;["~", "~", "N", "~", "~", "N"],<br>
+                    &nbsp;&nbsp;["~", "N", "~", "~", "~", "~"],<br>
+                    &nbsp;&nbsp;["~", "~", "~", "N", "~", "~"],<br>
+                    &nbsp;&nbsp;["N", "~", "~", "~", "~", "~"]<br>
+                    ];<br><br>
+                    ~ = água&nbsp;&nbsp;|&nbsp;&nbsp;N = navio&nbsp;&nbsp;|&nbsp;&nbsp;X = atingido
+                </div>
+
+                <h3>🎯 Funções que devem ser implementadas</h3>
+
+                <div class="rules-box">
+                    <p><strong>1. posicaoValida(linha, coluna)</strong></p>
+                    <ul>
+                        <li>Valida se a coordenada está dentro do tabuleiro (0-5)</li>
+                        <li>Retorna true se válida, false caso contrário</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>2. posicaoJaAtacada(linha, coluna)</strong></p>
+                    <ul>
+                        <li>Verifica se a posição já foi atacada (contém "X")</li>
+                        <li>Retorna true se já foi atacada, false caso contrário</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>3. atacar(linha, coluna)</strong></p>
+                    <ul>
+                        <li>Valida coordenadas usando posicaoValida()</li>
+                        <li>Verifica se já foi atacada usando posicaoJaAtacada()</li>
+                        <li>Se inválida ou já atacada, retorna: { resultado: "erro", mensagem: "..." }</li>
+                        <li>Se houver "N" (navio), marca com "X" e retorna: { resultado: "acerto", acertou: true }</li>
+                        <li>Se houver "~" (água), marca com "X" e retorna: { resultado: "agua", acertou: false }</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>4. contarNavios()</strong></p>
+                    <ul>
+                        <li>Retorna a quantidade total de navios no tabuleiro (contando "N")</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>5. contarAcertos()</strong></p>
+                    <ul>
+                        <li>Retorna a quantidade de navios atingidos (contando quantos "X" que tinham "N")</li>
+                        <li>Dica: Use uma variável para rastrear acertos durante os ataques</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Regras do Exercício</h3>
+
+                <ul>
+                    <li>Use apenas <code>for</code> para percorrer (sem map, filter, etc)</li>
+                    <li>Utilize <code>if</code> para todas as validações</li>
+                    <li>Manipule a matriz diretamente por índices [linha][coluna]</li>
+                    <li>Retorne objetos estruturados conforme especificado</li>
+                </ul>
+
+            </div>
+
+            <div class="example">
+                <strong>Exemplos:</strong><br><br>
+
+                atacar(0, 2) com "N" → <strong>{ resultado: "acerto", acertou: true }</strong><br><br>
+
+                atacar(0, 1) com "~" → <strong>{ resultado: "agua", acertou: false }</strong><br><br>
+
+                atacar(0, 2) novamente → <strong>{ resultado: "erro", mensagem: "Posição já atacada" }</strong><br><br>
+
+                atacar(7, 0) (fora do tabuleiro) → <strong>{ resultado: "erro", mensagem: "Posição inválida" }</strong>
+            </div>
+
+            <div class="code-section">
+
+                <h3>💻 Implemente seu código:</h3>
+
+                <textarea id="userCode">// Tabuleiro global - variável que será modificada durante os ataques
+let tabuleiro = [
+  ["~", "~", "N", "~", "N", "~"],
+  ["N", "~", "~", "~", "~", "~"],
+  ["~", "~", "N", "~", "~", "N"],
+  ["~", "N", "~", "~", "~", "~"],
+  ["~", "~", "~", "N", "~", "~"],
+  ["N", "~", "~", "~", "~", "~"]
+];
+
+let acertosRegistrados = 0; // Variável para rastrear acertos
+
+// 1
+function posicaoValida(linha, coluna) {
+
+}
+
+// 2
+function posicaoJaAtacada(linha, coluna) {
+
+}
+
+// 3
+function atacar(linha, coluna) {
+
+}
+
+// 4
+function contarNavios() {
+
+}
+
+// 5
+function contarAcertos() {
+
+}</textarea>
+
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+
+                <div class="test-case">Test 1: Validar posição válida (0, 0)</div>
+                <div class="test-case">Test 2: Rejeitar posição inválida (7, 0)</div>
+                <div class="test-case">Test 3: Ataque acerta navio</div>
+                <div class="test-case">Test 4: Ataque em água</div>
+                <div class="test-case">Test 5: Rejeitar ataque duplicado</div>
+                <div class="test-case">Test 6: Contar total de navios</div>
+                <div class="test-case">Test 7: Contar acertos após ataques</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const testCases = [
+
+            {
+                descricao: "Validar posição válida",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 0;
+                },
+                teste: () => {
+                    try {
+                        const resultado = posicaoValida(0, 0) && posicaoValida(5, 5);
+                        return {
+                            sucesso: resultado === true,
+                            esperado: true,
+                            obtido: resultado
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: true,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Rejeitar posição inválida",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 0;
+                },
+                teste: () => {
+                    try {
+                        const resultado = !posicaoValida(7, 0) && !posicaoValida(-1, 3);
+                        return {
+                            sucesso: resultado === true,
+                            esperado: true,
+                            obtido: resultado
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: true,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Ataque acerta navio",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["~", "~", "N", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 0;
+                },
+                teste: () => {
+                    try {
+                        const resultado = atacar(0, 2);
+                        return {
+                            sucesso:
+                                resultado && resultado.resultado === "acerto" &&
+                                resultado.acertou === true,
+                            esperado: "acerto com X marcado",
+                            obtido: resultado?.resultado || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: "acerto com X marcado",
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Ataque em água",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 0;
+                },
+                teste: () => {
+                    try {
+                        const resultado = atacar(3, 3);
+                        return {
+                            sucesso:
+                                resultado && resultado.resultado === "agua" &&
+                                resultado.acertou === false,
+                            esperado: "agua com X marcado",
+                            obtido: resultado?.resultado || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: "agua com X marcado",
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Contar total de navios",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["~", "~", "N", "~", "N", "~"],
+                        ["N", "~", "~", "~", "~", "~"],
+                        ["~", "~", "N", "~", "~", "N"],
+                        ["~", "N", "~", "~", "~", "~"],
+                        ["~", "~", "~", "N", "~", "~"],
+                        ["N", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 0;
+                },
+                teste: () => {
+                    try {
+                        const total = contarNavios();
+                        return {
+                            sucesso: total === 7,
+                            esperado: 7,
+                            obtido: total || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: 7,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Contar acertos após ataques",
+                setup: () => {
+                    resetarTabuleiro();
+                    tabuleiro = [
+                        ["X", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"],
+                        ["~", "~", "~", "~", "~", "~"]
+                    ];
+                    acertosRegistrados = 1;
+                },
+                teste: () => {
+                    try {
+                        const total = contarAcertos();
+                        return {
+                            sucesso: total === 1,
+                            esperado: 1,
+                            obtido: total || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: 1,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            }
+
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase7_code');
+
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase7_code', this.value);
+        });
+
+        function resetarTabuleiro() {
+            tabuleiro = [
+                ["~", "~", "N", "~", "N", "~"],
+                ["N", "~", "~", "~", "~", "~"],
+                ["~", "~", "N", "~", "~", "N"],
+                ["~", "N", "~", "~", "~", "~"],
+                ["~", "~", "~", "N", "~", "~"],
+                ["N", "~", "~", "~", "~", "~"]
+            ];
+            acertosRegistrados = 0;
+        }
+
+        function testarCodigo() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const exported = eval(`
+                  (() => {
+                    ${userCode}
+
+                    return {
+                      tabuleiro,
+                      posicaoValida,
+                      posicaoJaAtacada,
+                      atacar,
+                      contarNavios,
+                      contarAcertos
+                    };
+                  })()
+                `);
+
+                window.tabuleiro = exported.tabuleiro;
+                window.posicaoValida = exported.posicaoValida;
+                window.posicaoJaAtacada = exported.posicaoJaAtacada;
+                window.atacar = exported.atacar;
+                window.contarNavios = exported.contarNavios;
+                window.contarAcertos = exported.contarAcertos;
+
+                let passados = 0;
+                let falhas = [];
+
+                testCases.forEach((testCase, index) => {
+
+                    try {
+
+                        testCase.setup();
+
+                        const resultado = testCase.teste();
+
+                        if (resultado.sucesso) {
+                            passados++;
+                        } else {
+
+                            falhas.push(
+                                `Test ${index + 1}: ${testCase.descricao} → ` +
+                                `Esperado: ${resultado.esperado} | ` +
+                                `Obteve: ${resultado.obtido}`
+                            );
+
+                        }
+
+                    } catch (e) {
+
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Erro: ${e.message}`
+                        );
+
+                    }
+
+                });
+
+                if (falhas.length === 0) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        `✓ Excelente! Todos os ${passados} testes passaram!`;
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        `✗ ${passados}/${testCases.length} testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML =
+                    `✗ Erro na sintaxe do código: ${e.message}`;
+
+            }
+
+        }
+
+        function enviarFase() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const exported = eval(`
+                  (() => {
+                    ${userCode}
+
+                    return {
+                      tabuleiro,
+                      posicaoValida,
+                      posicaoJaAtacada,
+                      atacar,
+                      contarNavios,
+                      contarAcertos
+                    };
+                  })()
+                `);
+
+                window.tabuleiro = exported.tabuleiro;
+                window.posicaoValida = exported.posicaoValida;
+                window.posicaoJaAtacada = exported.posicaoJaAtacada;
+                window.atacar = exported.atacar;
+                window.contarNavios = exported.contarNavios;
+                window.contarAcertos = exported.contarAcertos;
+
+                let todosPassaram = true;
+
+                for (const testCase of testCases) {
+
+                    try {
+
+                        testCase.setup();
+
+                        const resultado = testCase.teste();
+
+                        if (!resultado.sucesso) {
+                            todosPassaram = false;
+                            break;
+                        }
+
+                    } catch (e) {
+
+                        todosPassaram = false;
+                        break;
+
+                    }
+
+                }
+
+                if (todosPassaram) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        '✓✓✓ Fase 7 Completa! Sistema de batalha naval funcionando perfeitamente! ⚓';
+
+                    setTimeout(() => {
+
+                        parent.completarFase(7);
+                        parent.window.game.closePhaseModal();
+
+                    }, 1500);
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        '✗ Revise seu código! Nem todos os testes passaram.';
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 4 - Simulação de Estrutura Molecular 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #cfcfcf 0%, #8a8a8a 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #cfcfcf 0%, #8a8a8a 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #8c8c8c;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #7a7a7a;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #7a7a7a;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 350px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #7a7a7a;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #e3e3e3;
+            border-left: 4px solid #8c8c8c;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #8f8f8f;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #7d7d7d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(140, 140, 140, 0.35);
+        }
+
+        .btn-submit {
+            background-color: #7a7a7a;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #686868;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(140, 140, 140, 0.4);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Fase 4: Simulação Molecular 🧪</h1>
+            <p>Analise estruturas moleculares em ambiente 3D</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado</h2>
+                <p><strong>Um laboratório de pesquisa está desenvolvendo um software para analisar moléculas em ambiente
+                        virtual.</strong> Cada molécula é representada por uma <strong>matriz tridimensional</strong>
+                    onde cada posição pode conter um átomo ou estar vazia.</p>
+                <p><strong>Elementos:</strong> <code>"H"</code> (Hidrogênio), <code>"C"</code> (Carbono),
+                    <code>"N"</code> (Nitrogênio), <code>"O"</code> (Oxigênio), ou <code>null</code> (vazio)
+                </p>
+                <p><strong>Acesso: molecula[z][y][x]</strong> onde z=camada, y=linha, x=coluna</p>
+                <p>Deve implementar 8 funções para analisar a estrutura molecular:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>contarAtomos()</code> - Total de átomos na molécula</li>
+                    <li><code>contarPorElemento(elemento)</code> - Contar elemento específico</li>
+                    <li><code>verificarLigacao(z, y, x)</code> - Quantos vizinhos tem</li>
+                    <li><code>encontrarAtomoMaisConectado()</code> - Átomo com mais ligações</li>
+                    <li><code>calcularMassaMolecular()</code> - Massa total (H=1, C=12, N=14, O=16)</li>
+                    <li><code>identificarAtomosInstaveis()</code> - Átomos com < 2 ligações</li>
+                    <li><code>gerarRelatorioMolecular()</code> - Relatório completo</li>
+                </ul>
+                <p style="margin-top: 15px; color: #8c8c8c;"><strong>Restrições:</strong> Não use <code>flat()</code>,
+                    <code>flatMap()</code>, <code>filter()</code>, <code>find()</code>, <code>reduce()</code> ou
+                    bibliotecas externas. Apenas loops, ifs, objetos e funções.
+                </p>
+            </div>
+
+            <div class="example">
+                <strong>Matriz de Exemplo (3D):</strong><br>
+                <code style="font-size: 0.8em;">const molecula = [<br/>
+&nbsp;&nbsp;[[&quot;C&quot;, null, &quot;H&quot;], [null, &quot;O&quot;, null], [&quot;H&quot;, null, &quot;H&quot;]],<br/>
+&nbsp;&nbsp;[[null, null, null], [null, &quot;C&quot;, null], [null, null, null]],<br/>
+&nbsp;&nbsp;[[&quot;H&quot;, null, &quot;H&quot;], [null, &quot;N&quot;, null], [&quot;H&quot;, null, &quot;H&quot;]]<br/>
+];</code><br>
+                <br>
+                ✓ contarAtomos() → 11<br>
+                ✓ contarPorElemento("H") → 7<br>
+                ✓ verificarLigacao(1, 1, 1) → 2 vizinhos<br>
+                ✓ calcularMassaMolecular() → Soma das massas
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">const molecula = [
+  [
+    ["C", null, "H"],
+    [null, "O", null],
+    ["H", null, "H"]
+  ],
+  [
+    [null, null, null],
+    [null, "C", null],
+    [null, null, null]
+  ],
+  [
+    ["H", null, "H"],
+    [null, "N", null],
+    ["H", null, "H"]
+  ]
+];
+
+function contarAtomos() {
+  // Conte todos os átomos (valor !== null)
+  // Retorne o total
+}
+
+function contarPorElemento(elemento) {
+  // Conte quantos átomos correspondem ao elemento fornecido
+  // Retorne a contagem
+}
+
+function verificarLigacao(z, y, x) {
+  // Verifique se a posição contém um átomo
+  // Conte vizinhos nas 6 direções: cima, baixo, esq, dir, frente, trás
+  // Retorne a quantidade de vizinhos
+}
+
+function encontrarAtomoMaisConectado() {
+  // Para cada átomo, use verificarLigacao() para contar ligações
+  // Encontre qual tem mais ligações
+  // Retorne {elemento, camada, linha, coluna, ligacoes}
+}
+
+function calcularMassaMolecular() {
+  // Massas: H=1, C=12, N=14, O=16
+  // Percorrá a matriz e some as massas de todos os átomos
+  // Retorne a massa total
+}
+
+function identificarAtomosInstaveis() {
+  // Um átomo é instável se tem < 2 ligações
+  // Use verificarLigacao() para contar ligações
+  // Retorne vetor com {elemento, camada, linha, coluna}
+}
+
+function gerarRelatorioMolecular() {
+  // Use as funções já implementadas para calcular:
+  // totalAtomos, hidrogenios, carbonos, nitrogenios, oxigenios
+  // massaMolecular, atomoMaisConectado
+  // Retorne {totalAtomos, hidrogenios, carbonos, nitrogenios, oxigenios, massaMolecular, atomoMaisConectado}
+}
+
+function detectarCadeiasCarbono() {
+  // Encontre cadeias de carbono (2+ carbonos conectados)
+  // Verifique as 6 direções para encontrar conexões
+  // Agrupe em cadeias e retorne [{tamanho}, {tamanho}, ...]
+}
+</textarea>
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+                <div class="test-case">Test 1: contarAtomos() → 11</div>
+                <div class="test-case">Test 2: contarPorElemento("H") → 7</div>
+                <div class="test-case">Test 3: verificarLigacao(1, 1, 1) → 2</div>
+                <div class="test-case">Test 4: encontrarAtomoMaisConectado() → objeto com ligações</div>
+                <div class="test-case">Test 5: calcularMassaMolecular() → 61</div>
+                <div class="test-case">Test 6: identificarAtomosInstaveis() → vetor de átomos</div>
+                <div class="test-case">Test 7: gerarRelatorioMolecular() → relatório completo</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase4_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase4_code', this.value);
+        });
+
+        function testarCodigo() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let passados = 0;
+                let falhas = [];
+
+                try {
+                    const result1 = contarAtomos();
+                    if (result1 === 11) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 1: contarAtomos() retornou ${result1}, esperado 11`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 1: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result2 = contarPorElemento("H");
+                    if (result2 === 7) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 2: contarPorElemento("H") retornou ${result2}, esperado 7`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 2: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result4 = verificarLigacao(1, 1, 1);
+                    if (result4 === 2) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 3: verificarLigacao(1, 1, 1) retornou ${result4}, esperado 2`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 3: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result5 = encontrarAtomoMaisConectado();
+                    if (result5 && result5.elemento && result5.ligacoes !== undefined) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 4: encontrarAtomoMaisConectado() não retornou objeto válido`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 4: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result6 = calcularMassaMolecular();
+                    if (result6 === 61) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 5: calcularMassaMolecular() retornou ${result6}, esperado 61`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 5: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result7 = identificarAtomosInstaveis();
+                    if (Array.isArray(result7)) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 6: identificarAtomosInstaveis() não retornou um vetor`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 6: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result8 = gerarRelatorioMolecular();
+                    if (typeof result8 === 'object' &&
+                        result8.totalAtomos !== undefined &&
+                        result8.hidrogenios !== undefined &&
+                        result8.carbonos !== undefined &&
+                        result8.nitrogenios !== undefined &&
+                        result8.oxigenios !== undefined &&
+                        result8.massaMolecular !== undefined &&
+                        result8.atomoMaisConectado !== undefined) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 7: gerarRelatorioMolecular() não retornou objeto completo`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 7: Erro - ${e.message}`);
+                }
+
+                if (falhas.length === 0) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✓ Excelente! Todos os ${passados} testes passaram!`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ ${passados}/7 testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+            }
+        }
+
+        function enviarFase() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let todosPassaram = true;
+                const testes = [
+                    () => contarAtomos() === 11,
+                    () => contarPorElemento("H") === 7,
+                    () => verificarLigacao(1, 1, 1) === 2,
+                    () => {
+                        const r = encontrarAtomoMaisConectado();
+                        return r && r.elemento && r.ligacoes !== undefined;
+                    },
+                    () => calcularMassaMolecular() === 61,
+                    () => Array.isArray(identificarAtomosInstaveis()),
+                    () => {
+                        const r = gerarRelatorioMolecular();
+                        return typeof r === 'object' && r.totalAtomos !== undefined;
+                    }
+                ];
+
+                for (let teste of testes) {
+                    if (!teste()) {
+                        todosPassaram = false;
+                        break;
+                    }
+                }
+
+                if (todosPassaram) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = 
+                        '✓✓✓ Fase 4 Completa! Sistema de simulação molecular funcionando perfeitamente! 🧪';
+
+                    setTimeout(() => {
+                        parent.completarFase(4);
+                        parent.window.game.closePhaseModal();
+                    }, 1500);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

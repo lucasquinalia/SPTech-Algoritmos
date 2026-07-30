@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
+18. Cache de Fibonacci
+
+Calcule o n-ésimo número da sequência de Fibonacci usando um HashMap como cache (memoização): guarde cada resultado já calculado para não recalcular. O usuário digita um número n e clica em Calcular.
+
+const cache = {}; // hashmap de resultados já calculados
+ 
+ function fibonacci(n) {
+   if (n in cache) { ... }   // retorna do cache se já calculado
+   ...                        // caso contrário, calcula e guarda no cache
+ }
+
+Exiba o resultado e também quantos valores foram salvos no cache durante o cálculo.
+
+💡 Este padrão é chamado de memoização e é a aplicação clássica de HashMap como estrutura de otimização.

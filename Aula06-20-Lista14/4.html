@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>Digite uma palavra ou frase:</p>
+    <input type="text" id="ipt_txt">
+    <br><br>
+    <button onclick="escrever()">Escrever</button>
+    <br><br>
+    <button onclick="desfazer()">Desfazer (Ctrl+Z)</button>
+    <br><br>
+    <button onclick="refazer()">Refazer (Ctrl+Shift+Z)</button>
+    <p>Documento atual:</p>
+    <p id="p_doc"></p>
+    <p>Histórico de alterações desfeitas:</p>
+    <p id="p_historico"></p>
+</body>
+
+</html>
+<script>
+    let acoes = [];
+    let acoes_desfeitas = [];
+
+    function escrever() {
+        let texto = ipt_txt.value;
+
+        if (texto == ``) {
+            alert(`Digite uma palavra ou frase para inserir no documento.`);
+        } else {
+            acoes.push(texto);
+
+            acoes_desfeitas = [];
+
+            atualizar(`doc`);
+            atualizar(`historico`);
+        }
+    }
+
+    function desfazer() {
+        if (acoes.length < 1) {
+            alert(`Nada para desfazer.`);
+        } else {
+            let desfeito = acoes.pop();
+
+            acoes_desfeitas.push(desfeito);
+
+            alert(`Ação desfeita: ${desfeito}`);
+
+            atualizar(`doc`);
+            atualizar(`historico`);
+        }
+    }
+
+    function refazer() {
+        if (acoes_desfeitas.length < 1) {
+            alert(`Nada para refazer.`);
+        } else {
+            let refeito = acoes_desfeitas.pop();
+
+            acoes.push(refeito);
+
+            alert(`Ação refeita: ${refeito}`);
+
+            atualizar(`doc`);
+            atualizar(`historico`);
+        }
+    }
+
+    function atualizar(elemento) {
+        let paragrafo = ``;
+        let pilha = ``;
+
+        elemento == `doc` ? (paragrafo = p_doc, pilha = acoes) : (paragrafo = p_historico, pilha = acoes_desfeitas);
+
+        paragrafo.innerHTML = ``;
+
+        pilha.forEach(element => {
+            paragrafo.innerHTML += `${element} `;
+        })
+    }
+</script>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 5 - Sistema Solar Interativo</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a5a 0%, #2563eb 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #1e40af;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description h3 {
+            color: #1e40af;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 500px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #e8f4f8;
+            border-left: 4px solid #2563eb;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .rules-box {
+            background-color: #eff6ff;
+            border: 2px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .rules-box strong {
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🪐 Fase 5: Sistema Solar Interativo 🪐</h1>
+            <p>Manipule objetos JSON, vetores e validações utilizando JavaScript puro</p>
+        </div>
+
+        <div class="content">
+
+            <div class="description">
+
+                <h2>📝 Enunciado Detalhado</h2>
+
+                <p>
+                    Você foi contratado para desenvolver parte de um sistema educacional sobre o
+                    <strong>Sistema Solar</strong>.
+                </p>
+
+                <p>
+                    O sistema possui uma lista de planetas em formato JSON e algumas funções estão incompletas.
+                    Seu objetivo será implementar corretamente as funções para manipular os dados.
+                </p>
+
+                <h3>🌍 Estrutura dos Planetas</h3>
+
+                <div class="code-block">
+                    {<br>
+                    &nbsp;&nbsp;nome: "Terra",<br>
+                    &nbsp;&nbsp;distanciaSol: 149.6,<br>
+                    &nbsp;&nbsp;possuiVida: true,<br>
+                    &nbsp;&nbsp;quantidadeLuas: 1,<br>
+                    &nbsp;&nbsp;tipo: "rochoso"<br>
+                    }
+                </div>
+
+                <h3>📦 Vetor Global de Planetas</h3>
+
+                <div class="code-block">
+                    const planetas = [ ... ];
+                </div>
+
+                <h3>🎯 Funções que devem ser implementadas</h3>
+
+                <div class="rules-box">
+                    <p><strong>1. buscarPlaneta(nome)</strong></p>
+                    <ul>
+                        <li>Retorna o objeto do planeta encontrado</li>
+                        <li>Se não existir, retorna null</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>2. calcularTotalLuas()</strong></p>
+                    <ul>
+                        <li>Percorre o vetor e soma todas as luas</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>3. listarPlanetasRochosos()</strong></p>
+                    <ul>
+                        <li>Retorna um novo vetor contendo apenas planetas rochosos</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>4. encontrarPlanetaMaisDistante()</strong></p>
+                    <ul>
+                        <li>Retorna o planeta mais distante do Sol</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>5. adicionarPlaneta(planeta)</strong></p>
+                    <ul>
+                        <li>Adiciona um planeta válido no vetor global</li>
+                        <li>Nome obrigatório</li>
+                        <li>Distância deve ser maior que 0</li>
+                        <li>Quantidade de luas não pode ser negativa</li>
+                        <li>Retorna true se adicionar</li>
+                        <li>Retorna false se inválido</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>6. verificarPossuiVida(nome)</strong></p>
+                    <ul>
+                        <li>Retorna true ou false dependendo do planeta</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>7. calcularMediaDistancia()</strong></p>
+                    <ul>
+                        <li>Retorna a média das distâncias até o Sol</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>8. removerPlaneta(nome)</strong></p>
+                    <ul>
+                        <li>Remove um planeta pelo nome</li>
+                        <li>Retorna true se remover</li>
+                        <li>Retorna false se não encontrar</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>9. ordenarPorDistancia()</strong></p>
+                    <ul>
+                        <li>Ordena o vetor global do planeta mais próximo para o mais distante do Sol</li>
+                        <li>Não utilizar sort()</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Regras do Exercício</h3>
+
+                <ul>
+                    <li>Utilize <code>for</code> para percorrer vetores</li>
+                    <li>Utilize <code>if</code> para validações</li>
+                    <li>Não utilize <code>find</code>, <code>filter</code> ou <code>reduce</code></li>
+                    <li>Manipule corretamente objetos JSON</li>
+                </ul>
+
+            </div>
+
+            <div class="example">
+                <strong>Exemplos:</strong><br><br>
+
+                buscarPlaneta("Terra") → <strong>{ nome: "Terra", ... }</strong><br><br>
+
+                calcularTotalLuas() → <strong>242</strong><br><br>
+
+                verificarPossuiVida("Marte") → <strong>false</strong><br><br>
+
+                encontrarPlanetaMaisDistante() → <strong>Netuno</strong><br><br>
+
+                adicionarPlaneta({...}) → <strong>true</strong>
+            </div>
+
+            <div class="code-section">
+
+                <h3>💻 Implemente seu código:</h3>
+
+                <textarea id="userCode">const planetas = [
+  {
+    nome: "Netuno",
+    distanciaSol: 4495.1,
+    possuiVida: false,
+    quantidadeLuas: 14,
+    tipo: "gasoso"
+  },
+  {
+    nome: "Terra",
+    distanciaSol: 149.6,
+    possuiVida: true,
+    quantidadeLuas: 1,
+    tipo: "rochoso"
+  },
+  {
+    nome: "Júpiter",
+    distanciaSol: 778.5,
+    possuiVida: false,
+    quantidadeLuas: 95,
+    tipo: "gasoso"
+  },
+  {
+    nome: "Mercúrio",
+    distanciaSol: 57.9,
+    possuiVida: false,
+    quantidadeLuas: 0,
+    tipo: "rochoso"
+  },
+  {
+    nome: "Urano",
+    distanciaSol: 2872.5,
+    possuiVida: false,
+    quantidadeLuas: 27,
+    tipo: "gasoso"
+  },
+  {
+    nome: "Marte",
+    distanciaSol: 227.9,
+    possuiVida: false,
+    quantidadeLuas: 2,
+    tipo: "rochoso"
+  },
+  {
+    nome: "Saturno",
+    distanciaSol: 1433.5,
+    possuiVida: false,
+    quantidadeLuas: 146,
+    tipo: "gasoso"
+  },
+  {
+    nome: "Vênus",
+    distanciaSol: 108.2,
+    possuiVida: false,
+    quantidadeLuas: 0,
+    tipo: "rochoso"
+  }
+];
+
+// 1
+function buscarPlaneta(nome) {
+    
+}
+
+// 2
+function calcularTotalLuas() {
+
+}
+
+// 3
+function listarPlanetasRochosos() {
+
+}
+
+// 4
+function encontrarPlanetaMaisDistante() {
+
+}
+
+// 5
+function adicionarPlaneta(planeta) {
+
+}
+
+// 6
+function verificarPossuiVida(nome) {
+
+}
+
+// 7
+function calcularMediaDistancia() {
+
+}
+
+// 8
+function removerPlaneta(nome) {
+
+}
+
+// 9
+function ordenarPorDistancia() {
+
+}</textarea>
+
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+
+                <div class="test-case">Test 1: Buscar planeta existente</div>
+                <div class="test-case">Test 2: Somar total de luas</div>
+                <div class="test-case">Test 3: Listar apenas planetas rochosos</div>
+                <div class="test-case">Test 4: Encontrar planeta mais distante</div>
+                <div class="test-case">Test 5: Adicionar planeta válido</div>
+                <div class="test-case">Test 6: Verificar se planeta possui vida</div>
+                <div class="test-case">Test 7: Calcular média de distância</div>
+                <div class="test-case">Test 8: Remover planeta existente</div>
+                <div class="test-case">Test 9: Ordenar planetas por distância</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const testCases = [
+
+            {
+                descricao: "Buscar planeta existente",
+                teste: () => {
+                    criarPlanetasBase();
+                    const planeta = buscarPlaneta("Terra");
+
+                    return {
+                        sucesso: planeta && planeta.nome === "Terra",
+                        esperado: "nome=Terra",
+                        obtido: planeta ? `nome=${planeta.nome}` : planeta
+                    };
+                }
+            },
+
+            {
+                descricao: "Somar total de luas",
+                teste: () => {
+                    criarPlanetasBase();
+                    const total = calcularTotalLuas();
+
+                    return {
+                        sucesso: total === 285,
+                        esperado: 285,
+                        obtido: total
+                    };
+                }
+            },
+
+            {
+                descricao: "Listar apenas planetas rochosos",
+                teste: () => {
+                    criarPlanetasBase();
+                    const lista = listarPlanetasRochosos();
+
+                    return {
+                        sucesso:
+                            Array.isArray(lista) &&
+                            lista.length === 4,
+                        esperado: "4 planetas rochosos",
+                        obtido: lista ? `${lista.length} encontrados` : lista
+                    };
+                }
+            },
+
+            {
+                descricao: "Encontrar planeta mais distante",
+                teste: () => {
+                    criarPlanetasBase();
+                    const planeta = encontrarPlanetaMaisDistante();
+
+                    return {
+                        sucesso: planeta && planeta.nome === "Netuno",
+                        esperado: "Netuno",
+                        obtido: planeta ? planeta.nome : planeta
+                    };
+                }
+            },
+
+            {
+                descricao: "Adicionar planeta válido",
+                teste: () => {
+                    criarPlanetasBase();
+
+                    const resultado = adicionarPlaneta({
+                        nome: "Plutão",
+                        distanciaSol: 5906.4,
+                        possuiVida: false,
+                        quantidadeLuas: 5,
+                        tipo: "anão"
+                    });
+
+                    const planeta = buscarPlaneta("Plutão");
+
+                    return {
+                        sucesso:
+                            resultado === true &&
+                            planeta !== null,
+                        esperado: "true",
+                        obtido: resultado
+                    };
+                }
+            },
+
+            {
+                descricao: "Verificar se planeta possui vida",
+                teste: () => {
+                    criarPlanetasBase();
+                    const resultado = verificarPossuiVida("Terra");
+
+                    return {
+                        sucesso: resultado === true,
+                        esperado: true,
+                        obtido: resultado
+                    };
+                }
+            },
+
+            {
+                descricao: "Calcular média de distância",
+                teste: () => {
+                    criarPlanetasBase();
+                    const media = calcularMediaDistancia();
+
+                    return {
+                        sucesso:
+                            typeof media === "number" && media === 1265.4,
+                        esperado: 1265.4,
+                        obtido: media
+                    };
+                }
+            },
+
+            {
+                descricao: "Remover planeta existente",
+                teste: () => {
+                    criarPlanetasBase();
+
+                    adicionarPlaneta({
+                        nome: "X",
+                        distanciaSol: 1000,
+                        possuiVida: false,
+                        quantidadeLuas: 0,
+                        tipo: "rochoso"
+                    });
+
+                    const removeu = removerPlaneta("X");
+
+                    return {
+                        sucesso: removeu === true,
+                        esperado: true,
+                        obtido: removeu
+                    };
+                }
+            },
+
+            {
+                descricao: "Ordenar planetas por distância",
+                teste: () => {
+                    criarPlanetasBase();
+                    ordenarPorDistancia();
+
+                    const primeiro = planetas[0].nome;
+                    const ultimo = planetas[planetas.length - 1].nome;
+
+                    return {
+                        sucesso:
+                            primeiro === "Mercúrio" &&
+                            ultimo === "Netuno",
+
+                        esperado:
+                            "Mercúrio primeiro | Netuno último",
+
+                        obtido:
+                            `${primeiro} primeiro | ${ultimo} último`
+                    };
+                }
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase5_code');
+
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase5_code', this.value);
+        });
+
+        function criarPlanetasBase() {
+            const novosPlanetas = [
+                {
+                    nome: "Netuno",
+                    distanciaSol: 4495.1,
+                    possuiVida: false,
+                    quantidadeLuas: 14,
+                    tipo: "gasoso"
+                },
+                {
+                    nome: "Terra",
+                    distanciaSol: 149.6,
+                    possuiVida: true,
+                    quantidadeLuas: 1,
+                    tipo: "rochoso"
+                },
+                {
+                    nome: "Júpiter",
+                    distanciaSol: 778.5,
+                    possuiVida: false,
+                    quantidadeLuas: 95,
+                    tipo: "gasoso"
+                },
+                {
+                    nome: "Mercúrio",
+                    distanciaSol: 57.9,
+                    possuiVida: false,
+                    quantidadeLuas: 0,
+                    tipo: "rochoso"
+                },
+                {
+                    nome: "Urano",
+                    distanciaSol: 2872.5,
+                    possuiVida: false,
+                    quantidadeLuas: 27,
+                    tipo: "gasoso"
+                },
+                {
+                    nome: "Marte",
+                    distanciaSol: 227.9,
+                    possuiVida: false,
+                    quantidadeLuas: 2,
+                    tipo: "rochoso"
+                },
+                {
+                    nome: "Saturno",
+                    distanciaSol: 1433.5,
+                    possuiVida: false,
+                    quantidadeLuas: 146,
+                    tipo: "gasoso"
+                },
+                {
+                    nome: "Vênus",
+                    distanciaSol: 108.2,
+                    possuiVida: false,
+                    quantidadeLuas: 0,
+                    tipo: "rochoso"
+                }
+            ];
+
+            planetas.length = 0;
+
+            for (let i = 0; i < novosPlanetas.length; i++) {
+                planetas.push(novosPlanetas[i]);
+            }
+        }
+
+        function testarCodigo() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const exported = eval(`
+                  (() => {
+                    ${userCode}
+
+                    return {
+                      planetas,
+                      buscarPlaneta,
+                      calcularTotalLuas,
+                      listarPlanetasRochosos,
+                      encontrarPlanetaMaisDistante,
+                      adicionarPlaneta,
+                      verificarPossuiVida,
+                      calcularMediaDistancia,
+                      removerPlaneta,
+                      ordenarPorDistancia
+                    };
+                  })()
+                `);
+
+                window.planetas = exported.planetas;
+                window.buscarPlaneta = exported.buscarPlaneta;
+                window.calcularTotalLuas = exported.calcularTotalLuas;
+                window.listarPlanetasRochosos = exported.listarPlanetasRochosos;
+                window.encontrarPlanetaMaisDistante = exported.encontrarPlanetaMaisDistante;
+                window.adicionarPlaneta = exported.adicionarPlaneta;
+                window.verificarPossuiVida = exported.verificarPossuiVida;
+                window.calcularMediaDistancia = exported.calcularMediaDistancia;
+                window.removerPlaneta = exported.removerPlaneta;
+                window.ordenarPorDistancia = exported.ordenarPorDistancia;
+
+                let passados = 0;
+                let falhas = [];
+
+                testCases.forEach((testCase, index) => {
+
+                    try {
+
+                        const resultado = testCase.teste();
+
+                        if (resultado.sucesso) {
+                            passados++;
+                        } else {
+
+                            falhas.push(
+                                `Test ${index + 1}: ${testCase.descricao} → ` +
+                                `Esperado: ${resultado.esperado} | ` +
+                                `Obteve: ${resultado.obtido}`
+                            );
+
+                        }
+
+                    } catch (e) {
+
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Erro: ${e.message}`
+                        );
+
+                    }
+
+                });
+
+                if (falhas.length === 0) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        `✓ Excelente! Todos os ${passados} testes passaram!`;
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        `✗ ${passados}/${testCases.length} testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML =
+                    `✗ Erro na sintaxe do código: ${e.message}`;
+
+            }
+
+        }
+
+        function enviarFase() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const exported = eval(`
+                  (() => {
+                    ${userCode}
+
+                    return {
+                      planetas,
+                      buscarPlaneta,
+                      calcularTotalLuas,
+                      listarPlanetasRochosos,
+                      encontrarPlanetaMaisDistante,
+                      adicionarPlaneta,
+                      verificarPossuiVida,
+                      calcularMediaDistancia,
+                      removerPlaneta,
+                      ordenarPorDistancia
+                    };
+                  })()
+                `);
+
+                window.planetas = exported.planetas;
+                window.buscarPlaneta = exported.buscarPlaneta;
+                window.calcularTotalLuas = exported.calcularTotalLuas;
+                window.listarPlanetasRochosos = exported.listarPlanetasRochosos;
+                window.encontrarPlanetaMaisDistante = exported.encontrarPlanetaMaisDistante;
+                window.adicionarPlaneta = exported.adicionarPlaneta;
+                window.verificarPossuiVida = exported.verificarPossuiVida;
+                window.calcularMediaDistancia = exported.calcularMediaDistancia;
+                window.removerPlaneta = exported.removerPlaneta;
+                window.ordenarPorDistancia = exported.ordenarPorDistancia;
+
+                let todosPassaram = true;
+
+                for (const testCase of testCases) {
+
+                    try {
+
+                        const resultado = testCase.teste();
+
+                        if (!resultado.sucesso) {
+                            todosPassaram = false;
+                            break;
+                        }
+
+                    } catch (e) {
+
+                        todosPassaram = false;
+                        break;
+
+                    }
+
+                }
+
+                if (todosPassaram) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        '✓✓✓ Fase 5 Completa! Sistema Solar interativo funcionando perfeitamente! 🪐';
+
+                    setTimeout(() => {
+
+                        parent.completarFase(5);
+                        parent.window.game.closePhaseModal();
+
+                    }, 1500);
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        '✗ Revise seu código! Nem todos os testes passaram.';
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

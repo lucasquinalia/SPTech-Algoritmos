@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 6 - Flexbox Order</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3a5a 0%, #2563eb 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background: #f0f0f0;
+            border-left: 4px solid #2563eb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .description h2,
+        .description h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 6px 0;
+        }
+
+        .rules-box {
+            background: #eff6ff;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .rules-box strong {
+            color: #1d4ed8;
+        }
+
+        .scenario-section {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .scenario-section h3 {
+            color: #1e40af;
+            margin-bottom: 20px;
+        }
+
+        .game-area {
+            width: 100%;
+            min-height: 750px;
+            background: #D0D3D4;
+            border-radius: 10px;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+        }
+
+        .holes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .balls-container {
+            flex: 1;
+            height: 750px;
+            gap: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            z-index: 100;
+            position: relative;
+            margin-right: -70px;
+        }
+
+        .hole-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 70px;
+        }
+
+        .hole {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #63666A;
+        }
+
+        .ball {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 100;
+        }
+
+        .ball-1 {
+            background: #FF0000;
+            color: #000;
+        }
+
+        .ball-2 {
+            background: #FF7F00;
+            color: #000;
+        }
+
+        .ball-3 {
+            background: #FFFF00;
+            color: #000;
+        }
+
+        .ball-4 {
+            background: #00FF00;
+            color: #000;
+        }
+
+        .ball-5 {
+            background: #0000FF;
+            color: #fff;
+        }
+
+        .ball-6 {
+            background: #4B0082;
+            color: #fff;
+        }
+
+        .ball-7 {
+            background: #8F00FF;
+            color: #fff;
+        }
+
+        .ball-8 {
+            background: #222;
+            color: #fff;
+        }
+
+        .ball-9 {
+            background: #fff;
+            color: #000;
+        }
+
+        .code-section {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .code-section h3 {
+            color: #1e40af;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            background: #282c34;
+            color: #61dafb;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: "Courier New", monospace;
+            font-size: 0.95em;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1em;
+        }
+
+        .btn-run {
+            background: #2563eb;
+            color: white;
+        }
+
+        .btn-test {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-submit {
+            background: #2563eb;
+            color: white;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .result.success {
+            display: block;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            display: block;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+    </style>
+
+    <style id="previewStyle"></style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🎯 Fase 6: Organizando Bolinhas com Flexbox 🎯</h1>
+            <p>Utilize display flex e order para posicionar as bolinhas corretamente</p>
+        </div>
+
+        <div class="content">
+
+            <div class="description">
+
+                <h2>📝 Enunciado</h2>
+
+                <p>
+                    As bolinhas começam desalinhadas e fora de ordem.
+                    Seu objetivo é utilizar apenas CSS para posicionar todas as bolinhas nos buracos.
+                </p>
+
+                <br>
+
+                <h3>🎯 Objetivo</h3>
+
+                <ul>
+                    <li>As bolinhas devem ficar alinhadas nos buracos</li>
+                    <li>As bolinhas devem ficar em ordem crescente</li>
+                    <li>A bolinha 1 deve ficar no topo</li>
+                    <li>A bolinha 9 deve ficar na última posição</li>
+                </ul>
+
+                <div class="rules-box">
+                    <p><strong>⚠️ IMPORTANTE:</strong></p>
+
+                    <ul>
+                        <li>Utilize Flexbox</li>
+                        <li>Utilize a propriedade <code>order</code></li>
+                        <li>Escreva as regras CSS completas</li>
+                        <li>Utilize display flex e order</li>
+                        <li>Clique em "Executar Código" para visualizar o resultado</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="scenario-section">
+
+                <h3>🎮 Organize as bolinhas nos buracos corretos</h3>
+
+                <div class="game-area">
+
+                    <div class="balls-container">
+
+                        <div class="ball ball-5">5</div>
+                        <div class="ball ball-2">2</div>
+                        <div class="ball ball-8">8</div>
+                        <div class="ball ball-1">1</div>
+                        <div class="ball ball-9">9</div>
+                        <div class="ball ball-4">4</div>
+                        <div class="ball ball-7">7</div>
+                        <div class="ball ball-3">3</div>
+                        <div class="ball ball-6">6</div>
+
+                    </div>
+
+                    <div class="holes-container">
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-1"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-2"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-3"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-4"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-5"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-6"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-7"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-8"></div>
+                        </div>
+
+                        <div class="hole-wrapper">
+                            <div class="hole" id="hole-9"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="code-section">
+
+                <h3>💻 Complete o CSS:</h3>
+
+                <textarea id="userCode">/* Configure o container */
+.balls-container {
+
+}
+
+/* Organize as bolinhas */
+.ball-1 {
+
+}
+
+.ball-2 {
+
+}
+
+.ball-3 {
+
+}
+
+.ball-4 {
+
+}
+
+.ball-5 {
+
+}
+
+.ball-6 {
+
+}
+
+.ball-7 {
+
+}
+
+.ball-8 {
+
+}
+
+.ball-9 {
+
+}</textarea>
+
+            </div>
+
+            <div class="buttons">
+
+                <button class="btn-run" onclick="executarCSS()">
+                    ▶ Executar Código
+                </button>
+
+                <button class="btn-test" onclick="testarCodigo()">
+                    🧪 Testar Código
+                </button>
+
+                <button class="btn-submit" onclick="enviarFase()">
+                    ✓ Enviar Solução
+                </button>
+
+            </div>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase6_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase6_code', this.value);
+        });
+
+        function executarCSS() {
+
+            const codigo =
+                document.getElementById('userCode').value;
+
+            document.getElementById('previewStyle').innerHTML =
+                codigo;
+
+        }
+
+        const testCases = [
+
+            {
+                descricao: "As bolinhas estão alinhadas corretamente nos buracos",
+
+                teste: () => {
+
+                    executarCSS();
+
+                    const codigo =
+                        document.getElementById('userCode').value;
+
+                    const container =
+                        document.querySelector('.balls-container');
+
+                    const estilo =
+                        getComputedStyle(container);
+
+                    return {
+
+                        sucesso:
+                            codigo.includes('align-items') &&
+                            estilo.alignItems === 'flex-end',
+
+                        esperado:
+                            'bolinhas alinhadas corretamente',
+
+                        obtido:
+                            estilo.alignItems
+
+                    };
+
+                }
+            },
+
+            {
+                descricao: "Bolinha 1 está na posição correta",
+
+                teste: () => validarOrder('.ball-1', 1)
+
+            },
+
+            {
+                descricao: "Bolinha 2 está na posição correta",
+
+                teste: () => validarOrder('.ball-2', 2)
+
+            },
+
+            {
+                descricao: "Bolinha 3 está na posição correta",
+
+                teste: () => validarOrder('.ball-3', 3)
+
+            },
+
+            {
+                descricao: "Bolinha 4 está na posição correta",
+
+                teste: () => validarOrder('.ball-4', 4)
+
+            },
+
+            {
+                descricao: "Bolinha 5 está na posição correta",
+
+                teste: () => validarOrder('.ball-5', 5)
+
+            },
+
+            {
+                descricao: "Bolinha 6 está na posição correta",
+
+                teste: () => validarOrder('.ball-6', 6)
+
+            },
+
+            {
+                descricao: "Bolinha 7 está na posição correta",
+
+                teste: () => validarOrder('.ball-7', 7)
+
+            },
+
+            {
+                descricao: "Bolinha 8 está na posição correta",
+
+                teste: () => validarOrder('.ball-8', 8)
+
+            },
+
+            {
+                descricao: "Bolinha 9 está na posição correta",
+
+                teste: () => validarOrder('.ball-9', 9)
+
+            }
+
+        ];
+
+        function validarOrder(seletor, valorEsperado) {
+
+            executarCSS();
+
+            const bola =
+                document.querySelector(seletor);
+
+            const estilo =
+                getComputedStyle(bola);
+
+            return {
+
+                sucesso:
+                    estilo.order === String(valorEsperado),
+
+                esperado:
+                    `A bolinha estar na posição: ${valorEsperado}`,
+
+                obtido:
+                    estilo.order
+
+            };
+
+        }
+
+        function testarCodigo() {
+
+            executarCSS();
+
+            const resultDiv =
+                document.getElementById('result');
+
+            let passados = 0;
+            let falhas = [];
+
+            testCases.forEach((testCase, index) => {
+
+                try {
+
+                    const resultado =
+                        testCase.teste();
+
+                    if (resultado.sucesso) {
+
+                        passados++;
+
+                    } else {
+
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Esperado: ${resultado.esperado} | Obteve: ${resultado.obtido}`
+                        );
+
+                    }
+
+                } catch (e) {
+
+                    falhas.push(
+                        `Test ${index + 1}: ${testCase.descricao} → ${e.message}`
+                    );
+
+                }
+
+            });
+
+            if (falhas.length === 0) {
+
+                resultDiv.className =
+                    'result success';
+
+                resultDiv.innerHTML =
+                    `✓ Excelente! Todos os ${passados} testes passaram!`;
+
+            } else {
+
+                resultDiv.className =
+                    'result error';
+
+                resultDiv.innerHTML =
+                    `✗ ${passados}/${testCases.length} testes passaram.<br><br>` +
+                    falhas.map(f => `• ${f}`).join('<br>');
+
+            }
+
+        }
+
+        function enviarFase() {
+            executarCSS();
+
+            const resultDiv = document.getElementById('result');
+
+            let passados = 0;
+            let falhas = [];
+
+            testCases.forEach((testCase, index) => {
+
+                try {
+
+                    const resultado =
+                        testCase.teste();
+
+                    if (resultado.sucesso) {
+
+                        passados++;
+
+                    } else {
+
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Esperado: ${resultado.esperado} | Obteve: ${resultado.obtido}`
+                        );
+
+                    }
+
+                } catch (e) {
+
+                    falhas.push(
+                        `Test ${index + 1}: ${testCase.descricao} → ${e.message}`
+                    );
+
+                }
+
+            });
+
+            if (falhas.length === 0) {
+
+                resultDiv.className = 'result success';
+
+                resultDiv.innerHTML =
+                    '✓✓✓ Fase 6 Completa! Organização das bolinhas realizada perfeitamente! 🎯';
+
+                setTimeout(() => {
+                    parent.completarFase(6);
+                    parent.window.game.closePhaseModal();
+                }, 1500);
+
+            } else {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

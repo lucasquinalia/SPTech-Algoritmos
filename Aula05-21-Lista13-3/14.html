@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Itens Duplicados no Carrinho</h1>
+    <input type="text" id="ipt_produto">
+    <button onclick="adicionar()">Adicionar ao Carrinho</button>
+    <button onclick="listar()">Ver Carrinho</button>
+    <p id="p_resultado"></p>
+</body>
+</html>
+<script>
+    let carrinho = {};
+
+    function adicionar() {
+        let produto = ipt_produto.value;
+
+        if (produto in carrinho) {
+            carrinho[produto].quantidade += 1;
+        } else {
+            carrinho[produto] = { quantidade: 1 }
+        }
+    }
+
+    function listar() {
+        let chaves = Object.keys(carrinho)
+
+        p_resultado.innerHTML = ``;
+
+        for (let i = 0; i < chaves.length; i++) {
+            p_resultado.innerHTML += `${chaves[i]}: ${carrinho[chaves[i]].quantidade} unidade(s)<br>`;
+        }
+    }
+</script>

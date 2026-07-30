@@ -1,0 +1,25 @@
+{
+  "name": "jogo-algoritmos",
+  "version": "1.0.0",
+  "description": "Um jogo interativo para aprender e praticar algoritmos de programação",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "algoritmos",
+    "jogo",
+    "educacional"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

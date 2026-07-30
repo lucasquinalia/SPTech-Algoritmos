@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 4 - Simulador de Caixa Eletrônico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a5a 0%, #2563eb 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #0099cc;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description h3 {
+            color: #0099cc;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #0099cc;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 400px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #0099cc;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #e8f4f8;
+            border-left: 4px solid #2563eb;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-submit {
+            background-color: #2563eb;
+            color: #004;
+        }
+
+        .btn-submit:hover {
+            background-color: #00d9e9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .rules-box {
+            background-color: #e8f8ff;
+            border: 2px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .rules-box strong {
+            color: #0099cc;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Fase 4: Simulador de Caixa Eletrônico 💳</h1>
+            <p>Implemente um sistema de caixa eletrônico com validação de saque e cálculo otimizado de notas</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado Detalhado</h2>
+
+                <p>Você precisa criar um <strong>simulador de caixa eletrônico</strong> que gerencia uma conta bancária
+                    com operações de saque. O sistema deve validar operações, controlar o saldo e calcular a quantidade
+                    mínima de notas para cada saque.</p>
+
+                <h3>💰 Estado da Conta</h3>
+                <p>A conta tem um saldo inicial que será gerenciado por suas funções:</p>
+                <div class="code-block">
+                    let contaBancaria = {<br>
+                    &nbsp;&nbsp;saldo: 1000,<br>
+                    }
+                </div>
+                <p style="margin-top: 10px;"><strong>O saldo inicial é R$ 1000.00</strong></p>
+
+                <h3>🎯 Regras do Caixa Eletrônico</h3>
+                <div class="rules-box">
+                    <p><strong>1. VALIDAÇÃO DE SAQUE:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>O valor deve ser maior que 0</li>
+                        <li>O valor não pode exceder o saldo disponível</li>
+                        <li>Se válido subtrai do saldo</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>2. OBTER SALDO:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Retorna o saldo atual da conta</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>3. CALCULAR JUROS COMPOSTOS:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 8px;">
+                        <li>Fórmula: <code>M = C × (1 + i)^t</code> onde:</li>
+                        <li><strong>C:</strong> Capital inicial (saldo da conta)</li>
+                        <li><strong>i:</strong> Taxa de juros por período (ex: 0.05 = 5%)</li>
+                        <li><strong>t:</strong> Número de períodos (meses, anos, etc)</li>
+                        <li><strong>M:</strong> Montante final (capital + juros)</li>
+                        <li>Exemplo: Saldo R$ 1000, taxa 5% ao mês, 3 meses = 1000 × (1.05)³ = R$ 1157.63</li>
+                        <li>Usa matemática com exponenciação para calcular juros acumulados</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Casos Especiais</h3>
+                <ul>
+                    <li>❌ Saque com valor zero ou negativo → retorna false</li>
+                    <li>❌ Saque maior que o saldo → retorna false</li>
+                    <li>✓ Saque bem-sucedido → retorna true e atualiza saldo</li>
+                    <li>✓ Taxa de juros deve ser positiva (0.01 = 1%, 0.05 = 5%)</li>
+                    <li>✓ Períodos devem ser números inteiros positivos</li>
+                </ul>
+
+                <h3>📝 Você precisa implementar 3 funções</h3>
+                <ul>
+                    <li><code>sacar(valor)</code> - Realiza saque se válido. Retorna <code>true</code> se bem-sucedido,
+                        <code>false</code> caso contrário
+                    </li>
+                    <li><code>obterSaldo()</code> - Retorna o saldo atual da conta</li>
+                    <li><code>calcularJurosCompostos(taxaMensal, meses)</code> - Calcula montante com juros compostos
+                        usando a fórmula M = C × (1 + i)^t. Retorna o valor final arredondado para 2 casas decimais</li>
+                </ul>
+            </div>
+
+            <div class="example">
+                <strong>Exemplos de Execução:</strong><br><br>
+                // Saque bem-sucedido<br>
+                sacar(100) → <strong>true</strong>, saldo vira 900<br><br>
+                // Saque sem saldo suficiente<br>
+                sacar(2000) → <strong>false</strong>, saldo continua 900<br><br>
+                // Obter saldo atual<br>
+                obterSaldo() → <strong>900</strong><br><br>
+                // Juros compostos: 1000 com 5% ao mês por 3 meses<br>
+                calcularJurosCompostos(0.05, 3) → <strong>1157.63</strong><br>
+                (Cálculo: 1000 × 1.05³ = 1157.625)<br><br>
+                // Juros compostos: 1000 com 10% ao mês por 2 meses<br>
+                calcularJurosCompostos(0.10, 2) → <strong>1210.00</strong><br>
+                (Cálculo: 1000 × 1.10² = 1210)
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">// Função 1: Realizar saque
+function sacar(valor) {
+  // Implemente aqui
+  // Validar se valor > 0 e <= saldo
+  // Se válido: subtrai do saldo, registra saque, retorna true
+  // Se inválido: retorna false
+}
+
+// Função 2: Obter saldo
+function obterSaldo() {
+  // Implemente aqui
+  // Retorna o saldo atual
+}
+
+// Função 3: Calcular juros compostos
+function calcularJurosCompostos(taxaMensal, meses) {
+  // Implemente aqui
+  // Fórmula: M = C × (1 + i)^t
+  // C = saldo atual (obterSaldo())
+  // i = taxaMensal (ex: 0.05 para 5%)
+  // t = meses
+  // Retorna o montante arredondado para 2 casas decimais
+  // Exemplo: saldo 1000, taxa 0.05, meses 3 → 1157.63
+}
+</textarea>
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+                <div class="test-case">Test 1: Saque válido diminui saldo corretamente</div>
+                <div class="test-case">Test 2: Saque inválido retorna false e não altera saldo</div>
+                <div class="test-case">Test 3: Juros compostos: 1000 com 5% por 3 meses = 1157.63</div>
+                <div class="test-case">Test 4: Múltiplos saques atualizam saldo corretamente</div>
+                <div class="test-case">Test 5: Juros compostos: 1000 com 10% por 2 meses = 1210.00</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let contaBancaria = {
+            saldo: 1000,
+            saques: []
+        };
+
+        const testCases = [
+            {
+                descricao: "Saque válido diminui saldo corretamente",
+                setup: () => {
+                    contaBancaria = { saldo: 1000, saques: [] };
+                },
+                teste: () => {
+                    const retorno = sacar(100);
+                    const saldo = obterSaldo();
+
+                    const sucesso =
+                        retorno === true &&
+                        saldo === 900;
+
+                    return {
+                        sucesso,
+                        esperado: "retorno=true | saldo=900",
+                        obtido: `retorno=${retorno} | saldo=${saldo}`
+                    };
+                }
+            },
+
+            {
+                descricao: "Saque inválido retorna false e não altera saldo",
+                setup: () => {
+                    contaBancaria = { saldo: 500, saques: [] };
+                },
+                teste: () => {
+                    const retorno = sacar(1000);
+                    const saldo = obterSaldo();
+
+                    const sucesso =
+                        retorno === false &&
+                        saldo === 500;
+
+                    return {
+                        sucesso,
+                        esperado: "retorno=false | saldo=500",
+                        obtido: `retorno=${retorno} | saldo=${saldo}`
+                    };
+                }
+            },
+
+            {
+                descricao: "Juros compostos: 1000 com 5% por 3 meses",
+                setup: () => {
+                    contaBancaria = { saldo: 1000, saques: [] };
+                },
+                teste: () => {
+                    const juros = calcularJurosCompostos(0.05, 3);
+
+                    return {
+                        sucesso: juros === 1157.63,
+                        esperado: 1157.63,
+                        obtido: juros
+                    };
+                }
+            },
+
+            {
+                descricao: "Múltiplos saques atualizam saldo corretamente",
+                setup: () => {
+                    contaBancaria = { saldo: 1000, saques: [] };
+                },
+                teste: () => {
+                    const saque1 = sacar(200);
+                    const saque2 = sacar(300);
+
+                    const saldo = obterSaldo();
+
+                    const sucesso =
+                        saque1 === true &&
+                        saque2 === true &&
+                        saldo === 500;
+
+                    return {
+                        sucesso,
+                        esperado: "saldo=500",
+                        obtido: `saldo=${saldo}`
+                    };
+                }
+            },
+
+            {
+                descricao: "Juros compostos: 1000 com 10% por 2 meses",
+                setup: () => {
+                    contaBancaria = { saldo: 1000, saques: [] };
+                },
+                teste: () => {
+                    const juros = calcularJurosCompostos(0.10, 2);
+
+                    return {
+                        sucesso: juros === 1210.00,
+                        esperado: 1210.00,
+                        obtido: juros
+                    };
+                }
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase4_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase4_code', this.value);
+        });
+
+        function testarCodigo() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                window.sacar = sacar;
+                window.obterSaldo = obterSaldo;
+                window.calcularJurosCompostos = calcularJurosCompostos;
+
+                let passados = 0;
+                let falhas = [];
+
+                testCases.forEach((testCase, index) => {
+                    try {
+                        testCase.setup();
+
+                        const resultado = testCase.teste();
+
+                        if (resultado.sucesso) {
+                            passados++;
+                        } else {
+                            falhas.push(
+                                `Test ${index + 1}: ${testCase.descricao} → ` +
+                                `Esperado: ${resultado.esperado} | ` +
+                                `Obteve: ${resultado.obtido}`
+                            );
+                        }
+
+                    } catch (e) {
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Erro: ${e.message}`
+                        );
+                    }
+                });
+
+                if (falhas.length === 0) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML =
+                        `✓ Excelente! Todos os ${passados} testes passaram!`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML =
+                        `✗ ${passados}/${testCases.length} testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+            }
+        }
+
+        function enviarFase() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+                window.sacar = sacar;
+                window.obterSaldo = obterSaldo;
+                window.calcularJurosCompostos = calcularJurosCompostos;
+
+                let todosPassaram = true;
+
+                for (const testCase of testCases) {
+                    try {
+                        testCase.setup();
+                        const resultado = testCase.teste();
+
+                        if (!resultado.sucesso) {
+                            todosPassaram = false;
+                            break;
+                        }
+                    } catch (e) {
+                        todosPassaram = false;
+                        break;
+                    }
+                }
+
+                if (todosPassaram) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = '✓✓✓ Fase 4 Completa! Sistema de caixa eletrônico funcionando perfeitamente! 💳';
+                    setTimeout(() => {
+                        parent.completarFase(4);
+                        parent.window.game.closePhaseModal();
+                    }, 1500);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

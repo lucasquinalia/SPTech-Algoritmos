@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p>Digite uma URL:</p>
+    <input type="text" id="ipt_url">
+    <br><br>
+    <button onclick="visitar()">Visitar</button>
+    <br><br>
+    <button onclick="voltar()">Voltar</button>
+    <p>Histórico de visitas:</p>
+    <p id="p_historico"></p>
+</body>
+
+</html>
+<script>
+    let historico = [];
+
+    function visitar() {
+        let url = ipt_url.value;
+
+        if (url == ``) {
+            alert(`Digite uma URL antes de visitar.`);
+        } else {
+            historico.push(url);
+
+            atualizar(`visitar`, url);
+        }
+    }
+    
+    function voltar() {
+        if (historico.length < 1) {
+            alert(`Não há páginas no histórico.`);
+        } else if (historico.length == 1) {
+            alert(`Você está na página inicial. Não é possível voltar mais.`);
+        } else {
+            historico.pop();
+            
+            atualizar(`voltar`);
+        }
+    }
+
+    function atualizar(operacao, url) {
+        operacao == `visitar` ? alert(`Visitando: ${url}`) : alert(`Voltando para: ${historico[historico.length - 1]}`);
+
+        p_historico.innerHTML = ``;
+
+        for (let i = historico.length - 1; i > -1; i--) {
+            p_historico.innerHTML += `${historico[i]}<br>`;
+        }
+    }
+</script>

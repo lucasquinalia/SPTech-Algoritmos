@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 5 - Projeto TESSERACT: Mapeamento da Quarta Dimensão</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000 0%, #000 100%);
+            padding: 10px;
+            color: #FFF;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: black;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #000 0%, #000 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #000;
+            border-left: 4px solid #6e48aa;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #6e48aa;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .description ul,
+        .description ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 5px 0;
+            line-height: 1.5;
+        }
+
+        .description code {
+            background-color: #000;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example {
+            background-color: #000;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #000;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #6e48aa;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 600px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #6e48aa;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #000;
+            border-left: 4px solid #6e48aa;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-submit {
+            background-color: #6e48aa;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #5a3a8c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(110, 72, 170, 0.4);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+
+        .part-section {
+            background-color: #000;
+            border: 2px solid #6e48aa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .part-section h3 {
+            color: #6e48aa;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: #000;
+            border-left: 4px solid #9d50bb;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .concept-box strong {
+            color: #6e48aa;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌌 Fase 5: Projeto TESSERACT 🌌</h1>
+            <p>Mapeamento da Quarta Dimensão Espacial</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado Completo</h2>
+                <p><strong>Após décadas de pesquisa, uma equipe internacional de físicos conseguiu criar o primeiro
+                        dispositivo capaz de observar uma região limitada da quarta dimensão espacial.</strong></p>
+
+                <p>Para armazenar os dados coletados, foi desenvolvido um modelo chamado <strong>Tesseract
+                        Digital</strong>, uma estrutura composta por uma <strong>matriz de quatro dimensões</strong>.
+                </p>
+
+                <p>Cada posição do tesseract representa um ponto do espaço quadridimensional e contém uma quantidade de
+                    <strong>energia medida naquele local</strong>.
+                </p>
+
+                <p>A estrutura é acessada da seguinte forma:</p>
+                <div class="concept-box">
+                    <code>tesseract[w][z][y][x]</code><br>
+                    Onde: <strong>x</strong> = largura | <strong>y</strong> = altura | <strong>z</strong> = profundidade
+                    | <strong>w</strong> = dimensão espacial adicional
+                </div>
+
+                <p><strong>⚠️ RESTRIÇÕES IMPORTANTES:</strong></p>
+                <ul>
+                    <li>Use apenas: Matrizes, Vetores, Objetos JSON, Funções, If/else, Loops</li>
+                    <li>Proibido usar: <code>flat()</code>, <code>filter()</code>, <code>find()</code>,
+                        <code>reduce()</code>, bibliotecas externas
+                    </li>
+                </ul>
+            </div>
+
+            <div class="example">
+                <strong>📊 Matriz de Exemplo (Tesseract 2×2×2×2 = 16 posições):</strong><br><br>
+                <code>const tesseract = [<br>
+&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[[10, 5], [8, 3]],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[[7, 9], [1, 4]]<br>
+&nbsp;&nbsp;],<br>
+&nbsp;&nbsp;[<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[[12, 6], [2, 15]],<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[[11, 8], [5, 13]]<br>
+&nbsp;&nbsp;]<br>
+];</code><br><br>
+                Dimensões: 2 (w) × 2 (z) × 2 (y) × 2 (x) = 16 pontos de energia
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">const tesseract = [
+  [
+    [
+      [10, 5],
+      [8, 3]
+    ],
+    [
+      [7, 9],
+      [1, 4]
+    ]
+  ],
+  [
+    [
+      [12, 6],
+      [2, 15]
+    ],
+    [
+      [11, 8],
+      [5, 13]
+    ]
+  ]
+];
+
+// ============= PARTE 1: ANÁLISE BÁSICA =============
+
+function calcularEnergiaTotal() {
+  // CONCEITO: Percorra TODAS as 4 dimensões (w, z, y, x)
+  // Acumule a soma de cada valor encontrado
+  // Resultado: Um número representando a energia total no tesseract
+  // Exemplo esperado: 10+5+8+3+7+9+1+4+12+6+2+15+11+8+5+13 = 119
+}
+
+function encontrarMaiorFonteEnergetica() {
+  // CONCEITO: Procure o valor MÁXIMO em toda a estrutura
+  // Registre suas coordenadas (w, z, y, x)
+  // Retorne: {valor: numero, w: numero, z: numero, y: numero, x: numero}
+  // Exemplo esperado: {valor: 15, w: 1, z: 0, y: 1, x: 1}
+}
+
+function calcularEnergiaMedia() {
+  // CONCEITO: Calcule a MÉDIA de todos os pontos
+  // Fórmula: energia_total / quantidade_total_de_pontos
+  // Para matriz 2×2×2×2: 119 / 16 = 7.4375
+  // Retorne o resultado como número decimal
+}
+
+function contarAnomalias() {
+  // CONCEITO: Uma anomalia é um ponto com ENERGIA > média × 2
+  // Calcule a média primeiro
+  // Verifique cada ponto do tesseract
+  // Conte quantos ultrapassam o limite
+  // Retorne a contagem
+}
+
+// ============= PARTE 2: NAVEGAÇÃO NO HIPERESPAÇO =============
+
+function calcularFluxoLocal(w, z, y, x) {
+  // CONCEITO: Compare a energia de um ponto com seus vizinhos
+  // Um ponto tem até 8 vizinhos em 4D (±x, ±y, ±z, ±w)
+  // Apenas VIZINHOS VÁLIDOS contam (dentro dos limites da matriz)
+  // Fórmula: energia_ponto - (soma_vizinhos / quantidade_vizinhos)
+  // Retorne a diferença
+  // Exemplo: Se o ponto vale 15 e vizinhos somam 40 em 4 vizinhos: 15 - 10 = 5
+}
+
+function identificarNucleosInstaveis() {
+  // CONCEITO: Um núcleo é INSTÁVEL quando:
+  // energia_atual > média_vizinhos × 1.5
+  // Procure todos os pontos que atendem essa condição
+  // Retorne vetor com {w, z, y, x, energia} para cada instável
+  // Exemplo: [{w: 1, z: 0, y: 1, x: 1, energia: 15}, ...]
+}
+
+// ============= PARTE 3: GEOMETRIA QUADRIDIMENSIONAL =============
+
+function calcularHipervolume() {
+  // CONCEITO: Calcule o espaço TOTAL ocupado
+  // Em 4D, o hipervolume = comprimento × altura × profundidade × dimensão_espacial
+  // Ou simplesmente: tamanho_w × tamanho_z × tamanho_y × tamanho_x
+  // Para matriz 2×2×2×2: 2 × 2 × 2 × 2 = 16
+  // Retorne o resultado
+}
+
+function calcularDensidadeEnergetica() {
+  // CONCEITO: Quanto de energia existe por unidade de hipervolume?
+  // Fórmula: energia_total / hipervolume
+  // Exemplo: 119 / 16 = 7.4375
+  // Retorne o resultado
+}
+
+function calcularCentroEnergetico() {
+  // CONCEITO: Encontre o CENTRO DE MASSA da energia no tesseract
+  // Use ponderação: cada ponto contribui com sua energia × sua coordenada
+  // Para cada eixo (x, y, z, w):
+  //   centro = Σ(energia × coordenada) / Σ(energia_total)
+  //   Σ = somatória
+  // Retorne: {x: numero, y: numero, z: numero, w: numero}
+  // Resultado esperado: {x: 0.84, y: 0.72, z: 0.55, w: 0.91}
+}
+
+// ============= PARTE 4: COLAPSO DIMENSIONAL =============
+
+function localizarPontosCriticos() {
+  // CONCEITO: Um ponto é CRÍTICO quando:
+  // 1. Sua energia > média global
+  // 2. Sua energia > energia de TODOS os seus vizinhos diretos
+  // Procure todos os pontos que atendem AMBAS as condições
+  // Retorne vetor: [{w, z, y, x, energia}, ...]
+  // Estes são potenciais pontos de colapso dimensional
+}
+
+// ============= PARTE 5: ANÁLISE DIMENSIONAL =============
+
+function calcularVariacaoDimensional() {
+  // CONCEITO: Compare hipercamadas W consecutivas do tesseract
+  // Para cada posição (z, y, x), calcule a DIFERENÇA entre W consecutivos
+  // Use valor absoluto: |valor_W1 - valor_W0|
+  // Encontre a MAIOR variação em todo o tesseract
+  // Exemplo: |15 - 3| = 12
+  // Retorne apenas esse número máximo
+}
+
+function detectarRupturasDimensionais() {
+  // CONCEITO: Uma ruptura ocorre quando há mudança MUITO GRANDE
+  // Critério: diferença entre camadas W > 10
+  // Procure TODAS as posições (z, y, x) onde isso acontece
+  // Retorne vetor: [{w_origem, z, y, x, energia_dimensional_atual, energia_dimensional_adjacente}, ...]
+  // Exemplo: [{w_origem: 0, z: 0, y: 1, x: 1, energia_dimensional_atual: 3, energia_dimensional_adjacente: 15}, ...]
+}
+</textarea>
+                <div class="test-section">
+                    <h3>🧪 Casos de Teste (12 Funções):</h3>
+
+                    <div class="part-section">
+                        <h3>📊 Parte 1: Análise Básica</h3>
+                        <div class="test-case">Test 1: calcularEnergiaTotal() → 119</div>
+                        <div class="test-case">Test 2: encontrarMaiorFonteEnergetica() → {valor: 15, w: 1, z: 0, y: 1,
+                            x: 1}
+                        </div>
+                        <div class="test-case">Test 3: calcularEnergiaMedia() → 7.4375</div>
+                        <div class="test-case">Test 4: contarAnomalias() → 3 (valores > 14.875)</div>
+                    </div>
+
+                    <div class="part-section">
+                        <h3>🌀 Parte 2: Navegação em 4D</h3>
+                        <div class="test-case">Test 5: calcularFluxoLocal(1, 0, 1, 1) → número representando fluxo</div>
+                        <div class="test-case">Test 6: identificarNucleosInstaveis() → vetor com núcleos instáveis</div>
+                    </div>
+
+                    <div class="part-section">
+                        <h3>📐 Parte 3: Geometria Quadridimensional</h3>
+                        <div class="test-case">Test 7: calcularHipervolume() → 16</div>
+                        <div class="test-case">Test 8: calcularDensidadeEnergetica() → 7.4375</div>
+                        <div class="test-case">Test 9: calcularCentroEnergetico() → {x: ..., y: ..., z: ..., w: ...}
+                        </div>
+                    </div>
+
+                    <div class="part-section">
+                        <h3>⚡ Parte 4: Colapso Dimensional</h3>
+                        <div class="test-case">Test 10: localizarPontosCriticos() → vetor com pontos críticos</div>
+                    </div>
+
+                    <div class="part-section">
+                        <h3>⏰ Parte 5: Análise Dimensional</h3>
+                        <div class="test-case">Test 11: calcularVariacaoDimensional() → número máximo de variação</div>
+                        <div class="test-case">Test 12: detectarRupturasDimensionais() → vetor com rupturas (diferença >
+                            10)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                    <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+                </div>
+
+                <div class="result" id="result"></div>
+            </div>
+        </div>
+
+        <script>
+            const matrizTeste = [
+                [
+                    [
+                        [10, 5],
+                        [8, 3]
+                    ],
+                    [
+                        [7, 9],
+                        [1, 4]
+                    ]
+                ],
+                [
+                    [
+                        [12, 6],
+                        [2, 15]
+                    ],
+                    [
+                        [11, 8],
+                        [5, 13]
+                    ]
+                ]
+            ];
+
+            document.addEventListener('DOMContentLoaded', function () {
+                const savedCode = sessionStorage.getItem('fase5_code');
+                if (savedCode) {
+                    document.getElementById('userCode').value = savedCode;
+                }
+            });
+
+            document.getElementById('userCode').addEventListener('input', function () {
+                sessionStorage.setItem('fase5_code', this.value);
+            });
+
+            function testarCodigo() {
+                const resultDiv = document.getElementById('result');
+                const userCode = document.getElementById('userCode').value;
+
+                try {
+                    eval(userCode);
+
+                    let passados = 0;
+                    let falhas = [];
+
+                    try {
+                        const result1 = calcularEnergiaTotal();
+                        if (result1 === 119) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 1: calcularEnergiaTotal() retornou ${result1}, esperado 119`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 1: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result2 = encontrarMaiorFonteEnergetica();
+                        if (result2 && result2.valor === 15 && result2.w === 1 && result2.z === 0 && result2.y === 1 && result2.x === 1) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 2: encontrarMaiorFonteEnergetica() retornou ${JSON.stringify(result2)}, esperado {valor: 15, w: 1, z: 0, y: 1, x: 1}`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 2: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result3 = calcularEnergiaMedia();
+                        if (Math.abs(result3 - 7.4375) < 0.0001) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 3: calcularEnergiaMedia() retornou ${result3}, esperado 7.4375`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 3: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result4 = contarAnomalias();
+                        if (result4 === 1) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 4: contarAnomalias() retornou ${result4}, esperado 1`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 4: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result5 = calcularFluxoLocal(1, 0, 1, 1);
+                        if (result5 === 9) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 5: calcularFluxoLocal() retornou ${result5}, esperado 9`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 5: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result6 = identificarNucleosInstaveis();
+                        const esperado = [
+                            { "w": 0, "z": 0, "y": 1, "x": 0, "energia": 8 },
+                            { "w": 1, "z": 0, "y": 0, "x": 0, "energia": 12 },
+                            { w: 1, z: 0, y: 1, x: 1, energia: 15 },
+                            { w: 1, z: 1, y: 1, x: 1, energia: 13 }
+                        ]
+                        if (JSON.stringify(result6) === JSON.stringify(esperado)) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 6: identificarNucleosInstaveis() retornou ${JSON.stringify(result6)}, esperado ${JSON.stringify(esperado)}`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 6: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result7 = calcularHipervolume();
+                        if (result7 === 16) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 7: calcularHipervolume() retornou ${result7}, esperado 16`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 7: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result8 = calcularDensidadeEnergetica();
+                        if (Math.abs(result8 - 7.4375) < 0.0001) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 8: calcularDensidadeEnergetica() retornou ${result8}, esperado 7.4375`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 8: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result9 = calcularCentroEnergetico();
+                        const esperado = { x: 0.529, y: 0.429, z: 0.487, w: 0.605 }
+                        if (JSON.stringify(result9) === JSON.stringify(esperado)) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 9: calcularCentroEnergetico() retornou ${JSON.stringify(result9)}, esperado ${JSON.stringify(esperado)}`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 9: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result10 = localizarPontosCriticos();
+                        const esperado = [
+                            { "w": 0, "z": 1, "y": 0, "x": 1, "energia": 9 },
+                            { "w": 1, "z": 0, "y": 0, "x": 0, "energia": 12 },
+                            { "w": 1, "z": 0, "y": 1, "x": 1, "energia": 15 }
+                        ]
+                        if (JSON.stringify(result10) === JSON.stringify(esperado)) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 10: localizarPontosCriticos() retornou ${JSON.stringify(result10)}, esperado ${JSON.stringify(esperado)}`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 10: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result11 = calcularVariacaoDimensional();
+                        if (result11 === 12) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 11: calcularVariacaoDimensional() retornou ${result11}, esperado 12`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 11: Erro - ${e.message}`);
+                    }
+
+                    try {
+                        const result12 = detectarRupturasDimensionais();
+                        const esperado = [
+                            {
+                                w_origem: 0,
+                                z: 0,
+                                y: 1,
+                                x: 1,
+                                energia_dimensional_atual: 3,
+                                energia_dimensional_adjacente: 15
+                            }
+                        ];
+                        if (JSON.stringify(result12) === JSON.stringify(esperado)) {
+                            passados++;
+                        } else {
+                            falhas.push(`Test 12: detectarRupturasDimensionais() retornou ${JSON.stringify(result12)}, esperado ${JSON.stringify(esperado)}`);
+                        }
+                    } catch (e) {
+                        falhas.push(`Test 12: Erro - ${e.message}`);
+                    }
+
+                    if (falhas.length === 0) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML = `✓ Excelente! Todos os ${passados} testes passaram!`;
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.innerHTML = `✗ ${passados}/12 testes passaram.<br><br>` +
+                            falhas.map(f => `• ${f}`).join('<br>');
+                    }
+                } catch (e) {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+                }
+            }
+
+            function enviarFase() {
+                const resultDiv = document.getElementById('result');
+                const userCode = document.getElementById('userCode').value;
+
+                try {
+                    eval(userCode);
+
+                    let todosPassaram = true;
+                    const testes = [
+                        () => calcularEnergiaTotal() === 119,
+                        () => {
+                            const r = encontrarMaiorFonteEnergetica();
+                            return r && r.valor === 15 && r.w === 1 && r.z === 0 && r.y === 1 && r.x === 1;
+                        },
+                        () => Math.abs(calcularEnergiaMedia() - 7.4375) < 0.0001,
+                        () => contarAnomalias() === 1,
+                        () => calcularFluxoLocal(1, 0, 1, 1) === 9,
+                        () => {
+                            const r = identificarNucleosInstaveis();
+                            const esperado = [
+                                { w: 0, z: 0, y: 1, x: 0, energia: 8 },
+                                { w: 1, z: 0, y: 0, x: 0, energia: 12 },
+                                { w: 1, z: 0, y: 1, x: 1, energia: 15 },
+                                { w: 1, z: 1, y: 1, x: 1, energia: 13 }
+                            ];
+                            return JSON.stringify(r) === JSON.stringify(esperado);
+                        },
+                        () => calcularHipervolume() === 16,
+                        () => Math.abs(calcularDensidadeEnergetica() - 7.4375) < 0.0001,
+                        () => {
+                            const r = calcularCentroEnergetico();
+                            const esperado = { x: 0.529, y: 0.429, z: 0.487, w: 0.605 };
+                            return JSON.stringify(r) === JSON.stringify(esperado);
+                        },
+                        () => {
+                            const r = localizarPontosCriticos();
+                            const esperado = [
+                                { w: 0, z: 1, y: 0, x: 1, energia: 9 },
+                                { w: 1, z: 0, y: 0, x: 0, energia: 12 },
+                                { w: 1, z: 0, y: 1, x: 1, energia: 15 }
+                            ];
+                            return JSON.stringify(r) === JSON.stringify(esperado);
+                        },
+                        () => calcularVariacaoDimensional() === 12,
+                        () => {
+                            const r = detectarRupturasDimensionais();
+                            const esperado = [
+                                {
+                                    w_origem: 0,
+                                    z: 0,
+                                    y: 1,
+                                    x: 1,
+                                    energia_dimensional_atual: 3,
+                                    energia_dimensional_adjacente: 15
+                                }
+                            ];
+                            return JSON.stringify(r) === JSON.stringify(esperado);
+                        }
+                    ];
+
+                    for (let teste of testes) {
+                        if (!teste()) {
+                            todosPassaram = false;
+                            break;
+                        }
+                    }
+
+                    if (todosPassaram) {
+                        resultDiv.className = 'result success';
+                        resultDiv.innerHTML =
+                            '✓✓✓ Fase 5 Completa! Você conquistou o Projeto TESSERACT! 🌌';
+
+                        setTimeout(() => {
+                            parent.completarFase(5);
+                            parent.window.game.closePhaseModal();
+                        }, 1500);
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                    }
+                } catch (e) {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+                }
+            }
+        </script>
+</body>
+
+</html>

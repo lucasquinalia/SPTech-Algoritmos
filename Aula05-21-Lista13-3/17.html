@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Índice de Palavras</h1>
+    <p>Digite uma frase:</p>
+    <input type="text" id="ipt_frase">
+    <br><br>
+    <button onclick="adicionar()">Adicionar Frase</button>
+    <button onclick="construir()">Construir Índice</button>
+</body>
+</html>
+<script>
+    function adicionar() {
+
+    }
+
+    function construir() {
+        
+    }
+</script>
+Ao clicar em Construir Índice, monte um HashMap onde cada chave é uma palavra e o valor é um array com os índices das frases em que ela aparece, exibindo o resultado no formato:
+
+gato → frases [0, 2]
+late → frases [1, 2]
+dorme → frases [0]
+
+Adicione também um <input> de busca com botão Buscar: o usuário digita uma palavra e o sistema exibe em quais frases ela aparece.

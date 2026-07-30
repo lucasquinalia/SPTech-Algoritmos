@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 3 - Análise de Estruturas 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #d9bcc5 0%, #9f9f9f 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #d9bcc5 0%, #9f9f9f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #b89aa4;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #9d828c;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .example {
+            background-color: #fffacd;
+            border-left: 4px solid #ffd700;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #ff8c00;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #9d828c;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 220px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #61dafb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #9d828c;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #ece5e7;
+            border-left: 4px solid #b89aa4;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #b6a8ac;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #a6979b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(157, 130, 140, 0.25);
+        }
+
+        .btn-submit {
+            background-color: #9d828c;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #8f7380;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(157, 130, 140, 0.3);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .result.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Fase 3: Análise de Estruturas 3D 📄</h1>
+            <p>Analise um cubo digital e extraia informações geométricas</p>
+        </div>
+
+        <div class="content">
+            <div class="description">
+                <h2>📝 Enunciado</h2>
+                <p><strong>Uma empresa especializada em modelagem tridimensional está desenvolvendo um sistema para
+                        analisar objetos geométricos em um espaço virtual.</strong></p>
+                <p>Cada posição na matriz representa um <strong>voxel</strong> (bloco tridimensional):<br />
+                    <code>0</code> = vazio | <code>1</code> = sólido
+                </p>
+                <p><strong>Acesso: cubo[z][y][x]</strong> onde z=profundidade, y=linha, x=coluna</p>
+                <p>Deve implementar 6 funções para analisar essa estrutura:</p>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><code>contarBlocos()</code> - Quantidade total de blocos sólidos</li>
+                    <li><code>encontrarBlocoMaisAlto()</code> - Posição do bloco em maior profundidade</li>
+                    <li><code>verificarBlocoInterno(z, y, x)</code> - Verifica se bloco tem 6 faces cobertas</li>
+                    <li><code>contarBlocosExternos()</code> - Blocos expostos ao ambiente</li>
+                    <li><code>validarCuboPerfeito()</code> - Verifica se é cubo sólido perfeito</li>
+                </ul>
+                <p style="margin-top: 15px; color: #9d828c;"><strong>Restrições:</strong> Não use <code>flat()</code>,
+                    <code>flatMap()</code>, <code>filter()</code>, <code>find()</code>, <code>reduce()</code> ou
+                    bibliotecas externas. Apenas loops, ifs, objetos e funções.
+                </p>
+            </div>
+
+            <div class="example">
+                <strong>Matriz de Exemplo (3D):</strong><br>
+                <code
+                    style="font-size: 0.85em;">const cubo = [<br/>&nbsp;&nbsp;[[1, 1, 0], [1, 0, 0], [1, 1, 1]],<br/>&nbsp;&nbsp;[[1, 1, 0], [0, 0, 0], [1, 1, 1]],<br/>&nbsp;&nbsp;[[1, 1, 1], [1, 0, 1], [1, 1, 1]]<br/>];</code><br>
+                <br>
+                ✓ contarBlocos() → 18 (total de blocos sólidos)<br>
+                ✓ encontrarBlocoMaisAlto() → {profundidade: 2, linha: 0, coluna: 0}<br>
+                ✓ contarBlocosExternos() → contagem de blocos expostos
+            </div>
+
+            <div class="code-section">
+                <h3>💻 Implemente seu código:</h3>
+                <textarea id="userCode">const cubo = [
+  [
+    [1, 1, 0],
+    [1, 0, 0],
+    [1, 1, 1]
+  ],
+  [
+    [1, 1, 0],
+    [0, 0, 0],
+    [1, 1, 1]
+  ],
+  [
+    [1, 1, 1],
+    [1, 0, 1],
+    [1, 1, 1]
+  ]
+];
+
+function contarBlocos() {
+  // Use 3 loops aninhados para percorrer toda a matriz
+  // Conte todos os blocos sólidos (valor === 1)
+  // Retorne o total
+}
+
+function encontrarBlocoMaisAlto() {
+  // Quanto maior o índice z, mais alto o bloco está
+  // Encontre o último bloco sólido (maior z)
+  // Retorne {profundidade: z, linha: y, coluna: x}
+}
+
+function verificarBlocoInterno(z, y, x) {
+  // Verifique se o bloco tem blocos sólidos em todas as 6 direções
+  // (cima, baixo, esq, dir, frente, atrás)
+  // Retorne true se interno (todas faces cobertas), false caso contrário
+}
+
+function contarBlocosExternos() {
+  // Um bloco é externo se tem pelo menos 1 face exposta
+  // (toca uma posição vazia (0) ou borda da matriz)
+  // Use 3 loops para percorrer e verificar cada bloco sólido
+  // Retorne o total de blocos externos
+}
+
+function validarCuboPerfeito() {
+  // Um cubo perfeito deve ter:
+  // 1. Todas as dimensões iguais
+  // 2. Sem espaços vazios internos
+  // 3. Todas as posições com valor 1
+  // Retorne true ou false
+}
+</textarea>
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+                <div class="test-case">Test 1: contarBlocos() → 19</div>
+                <div class="test-case">Test 2: encontrarBlocoMaisAlto() → {profundidade: 2, linha: 0, coluna: 0}</div>
+                <div class="test-case">Test 3: verificarBlocoInterno(1, 1, 1) → false</div>
+                <div class="test-case">Test 4: contarBlocosExternos() → contagem de blocos expostos</div>
+                <div class="test-case">Test 5: validarCuboPerfeito() → false</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase3_code');
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase3_code', this.value);
+        });
+
+        function testarCodigo() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let passados = 0;
+                let falhas = [];
+
+                try {
+                    const result1 = contarBlocos();
+                    if (result1 === 19) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 1: contarBlocos() retornou ${result1}, esperado 19`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 1: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result3 = encontrarBlocoMaisAlto();
+                    if (result3 && result3.profundidade === 2 && result3.linha === 2 && result3.coluna === 2) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 2: encontrarBlocoMaisAlto() retornou ${JSON.stringify(result3)}, esperado {profundidade: 2, linha: 2, coluna: 2}`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 2: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result4 = verificarBlocoInterno(1, 1, 1);
+                    if (result4 === false) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 3: verificarBlocoInterno(1, 1, 1) retornou ${result4}, esperado false`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 3: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result5 = contarBlocosExternos();
+                    if (typeof result5 === 'number' && result5 === 19) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 4: contarBlocosExternos() retornou ${result5}, esperado 19`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 4: Erro - ${e.message}`);
+                }
+
+                try {
+                    const result6 = validarCuboPerfeito();
+                    if (result6 === false) {
+                        passados++;
+                    } else {
+                        falhas.push(`Test 5: validarCuboPerfeito() retornou ${result6}, esperado false`);
+                    }
+                } catch (e) {
+                    falhas.push(`Test 5: Erro - ${e.message}`);
+                }
+
+                if (falhas.length === 0) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `✓ Excelente! Todos os ${passados} testes passaram!`;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `✗ ${passados}/5 testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro na sintaxe do código: ${e.message}`;
+            }
+        }
+
+        function enviarFase() {
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+                eval(userCode);
+
+                let todosPassaram = true;
+                const testes = [
+                    () => contarBlocos() === 19,
+                    () => {
+                        const r = encontrarBlocoMaisAlto();
+                        return r && r.profundidade === 2 && r.linha === 2 && r.coluna === 2;
+                    },
+                    () => verificarBlocoInterno(1, 1, 1) === false,
+                    () => typeof contarBlocosExternos() === 'number' && contarBlocosExternos() === 19,
+                    () => validarCuboPerfeito() === false
+                ];
+
+                for (let teste of testes) {
+                    if (!teste()) {
+                        todosPassaram = false;
+                        break;
+                    }
+                }
+
+                if (todosPassaram) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = 
+                        '✓✓✓ Fase 3 Completa! Sistema de análise de estruturas 3D funcionando perfeitamente! 📄';
+
+                    setTimeout(() => {
+                        parent.completarFase(3);
+                        parent.window.game.closePhaseModal();
+                    }, 1500);
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = '✗ Revise seu código! Nem todos os testes passaram.';
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+            }
+        }
+    </script>
+</body>
+
+</html>

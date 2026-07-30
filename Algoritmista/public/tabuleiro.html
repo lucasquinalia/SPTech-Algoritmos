@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmista - Tabuleiro</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        .back-button {
+            position: fixed;
+            top: 10px;
+            left: 20px;
+            z-index: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+        }
+
+        .back-button img {
+            width: 90px;
+            height: 90px;
+            filter: drop-shadow(0 0 5px rgba(99, 177, 188, 0.5));
+        }
+
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .confirm-modal.active {
+            display: flex;
+        }
+
+        .confirm-modal-content {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 10px;
+            border: 3px solid #0762C8;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(7, 98, 200, 0.5);
+            max-width: 500px;
+        }
+
+        .confirm-modal-content h2 {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #0762C8;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .confirm-modal-content p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #D1F95C;
+        }
+
+        .confirm-modal-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .confirm-modal-buttons button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-confirm {
+            background-color: #0762C8;
+            color: #000;
+        }
+
+        .btn-confirm:hover {
+            background-color: #0559A0;
+            box-shadow: 0 0 10px rgba(7, 98, 200, 0.5);
+        }
+
+        .btn-cancel {
+            background-color: #63B1BC;
+            color: #000;
+        }
+
+        .btn-cancel:hover {
+            background-color: #4a8a94;
+            box-shadow: 0 0 10px rgba(99, 177, 188, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <button class="back-button" onclick="mostrarConfirmacao()">
+        <img src="assets/seta-esquerda.png" alt="Voltar">
+    </button>
+
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-modal-content">
+            <h2>Sair do Jogo?</h2>
+            <p>Tem certeza que deseja voltar à seleção de dificuldade?</p>
+            <div class="confirm-modal-buttons">
+                <button class="btn-cancel" onclick="cancelarSaida()">Cancelar</button>
+                <button class="btn-confirm" onclick="confirmarSaida()">Sim</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-container">
+        <div class="header">
+            <h1><span style="font-size: 1.5em;">🎮</span> Algoritmista <span style="font-size: 1.5em;">🎮</span>
+            </h1>
+            <div class="info">
+                <div class="info-item">
+                    <strong>Posição:</strong> <span id="position">0, 0</span>
+                </div>
+                <div class="info-item">
+                    <strong>Fases Completas:</strong> <span id="completed">0/9</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-wrapper">
+            <div class="board-container">
+                <div class="board" id="board"></div>
+            </div>
+
+            <div class="controls">
+                <p><span style="font-size: 1.5em;">🎮</span> <strong>Controles:</strong></p>
+                <p style="font-size: 1.2em; color: #D1F95C;">
+                    ⬆️ ⬇️ ⬅️ ➡️ Mover |
+                    <span style="color: #EFB661;"><strong>ENTER</strong></span> Interagir
+                </p>
+                <div class="phase-indicator" id="phase-indicator"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+    <script>
+        function mostrarConfirmacao() {
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function cancelarSaida() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        function confirmarSaida() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('keydown', function (event) {
+            const modal = document.getElementById('confirmModal');
+
+            if (modal.classList.contains('active')) {
+                if (event.key === 'Escape') {
+                    cancelarSaida();
+                } else if (event.key === 'Enter') {
+                    confirmarSaida();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Primeiro Elemento Único</h1>
+    <input type="text" id="ipt_palavra">
+    <button onclick="adicionar()">Adicionar</button>
+    <button onclick="unica()">Encontrar Única</button>
+    <p id="p_resultado"></p>
+</body>
+</html>
+<script>
+    let palavras = {};
+
+    function adicionar() {
+        let palavra = ipt_palavra.value;
+
+        if (palavra in palavras) {
+            palavras[palavra].quantidade += 1;
+        } else {
+            palavras[palavra] = { quantidade: 1 }
+        }
+    }
+
+    function unica() {
+        let chaves = Object.keys(palavras)
+
+        p_resultado.innerHTML = ``;
+
+        let encontrou = false;
+
+        for (let i = 0; i < chaves.length; i++) {
+            if (palavras[chaves[i]].quantidade == 1) {
+                p_resultado.innerHTML = `A primeira palavra única encontrada é ${chaves[i]}`;
+                encontrou = true;
+                break;
+            }
+        }
+
+        if (!encontrou) {
+            p_resultado.innerHTML = `Nenhuma palavra única encontrada`;
+        }
+    }
+</script>

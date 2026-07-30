@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Contador de Votos</h1>
+    <p>Insira o nome do candidato:</p>
+    <input type="text" id="ipt_candidato">
+    <button onclick="votar()">Votar</button>
+    <button onclick="apurar()">Apurar</button>
+    <p id="p_resultado"></p>
+</body>
+</html>
+<script>
+    let votos = []
+
+    function votar() {
+        votos.push(ipt_candidato.value);
+    }
+
+    function apurar() {
+        let candidatos = {};
+
+        for (let i = 0; i < votos.length; i++) {
+            if (votos[i] in candidatos) {
+                candidatos[votos[i]].votos += 1;
+            } else {
+                candidatos[votos[i]] = { votos: 1};
+            }
+        }
+
+        let chaves = Object.keys(candidatos);
+        let indiceMaior = 0;
+
+        for (let i = 0; i < chaves.length; i++) {
+            if (candidatos[chaves[indiceMaior]].votos < candidatos[chaves[i]].votos) {
+                indiceMaior = i;
+            }
+        }
+
+        p_resultado.innerHTML = `O vencedor é ${chaves[indiceMaior]}`;
+    }
+</script>

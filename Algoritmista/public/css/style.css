@@ -1,0 +1,255 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1f2a44;
+    display: grid;
+    place-items: center;
+    place-content: center;
+    min-height: 100vh;
+    width: 100vw;
+    color: #fff;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    height: 100vh;
+}
+
+.header {
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 10px;
+}
+
+.main-wrapper {
+    display: grid;
+    grid-template-columns: 1fr auto auto 1fr;
+    gap: 30px;
+    width: 100%;
+    place-items: center;
+    justify-content: center;
+    flex: 1;
+    margin-left: 150px;
+    margin-top: -40px;
+}
+
+.board-container {
+    display: inline-block;
+    border: 3px solid #63B1BC;
+    background-color: #0a0a0a;
+    padding: 10px;
+    box-shadow: 0 0 20px rgba(99, 177, 188, 0.5);
+    grid-column: 2;
+}
+
+.board-container.hard-mode {
+    border: 3px solid #ED145B;
+    box-shadow: 0 0 20px rgba(237, 20, 91, 0.5);
+}
+
+.controls {
+    grid-column: 3;
+}
+
+.header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #0762C8;
+    font-family: 'Press Start 2P', cursive;
+}
+
+.info {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 1.1em;
+}
+
+.info-item {
+    background-color: #2a2a2a;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border-left: 4px solid #0762C8;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(11, 45px);
+    grid-gap: 1px;
+    background-color: #271F44;
+    padding: 5px;
+    position: relative;
+}
+
+.board>* {
+    position: relative;
+    z-index: 1;
+}
+
+.cell {
+    width: 45px;
+    height: 45px;
+    background-color: rgba(26, 26, 26, 0.3);
+    border: 1px solid #333;
+    position: relative;
+    cursor: default;
+}
+
+.cell.phase {
+    background-color: #1a1a3a;
+    border: 1px solid #63B1BC;
+    position: relative;
+}
+
+.phase-marker {
+    width: 100%;
+    height: 100%;
+    background-color: #63B1BC;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #fff;
+}
+
+.player {
+    width: 41px;
+    height: 41px;
+    background-color: #EFB661;
+    border: 2px solid #EFB661;
+    border-radius: 3px;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    box-shadow: 0 0 10px rgba(239, 182, 97, 0.8);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(239, 182, 97, 0.8);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(239, 182, 97, 1);
+    }
+}
+
+.controls {
+    background-color: #2a2a2a;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    border: 2px solid #63B1BC;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.controls p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.controls-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 8px 16px;
+    background-color: #0762C8;
+    color: #000;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background-color: #0559A0;
+    box-shadow: 0 0 10px rgba(7, 98, 200, 0.5);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.phase-indicator {
+    font-size: 1.2em;
+    margin-top: 10px;
+    color: #0066ff;
+    font-weight: bold;
+}
+
+/* Fase overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 10px;
+    border: 3px solid #0762C8;
+    width: 88vw;
+    height: 83vh;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(7, 98, 200, 0.5);
+}
+
+.overlay-content iframe {
+    width: 100%;
+    height: 75vh;
+    border: none;
+    border-radius: 5px;
+}
+
+.close-overlay {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    font-weight: bold;
+    color: #0762C8;
+    cursor: pointer;
+    background: none;
+    border: none;
+    transition: all 0.3s;
+}
+
+.close-overlay:hover {
+    color: #EFB661;
+    transform: scale(1.2);
+}

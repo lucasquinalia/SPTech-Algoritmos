@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 9 - Pintura Automática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3a5a 0%, #2563eb 100%);
+            padding: 10px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 95%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .description {
+            background-color: #f0f0f0;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .description h2 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .description h3 {
+            color: #2563eb;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .description p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .description li {
+            margin: 5px 0;
+        }
+
+        .code-block {
+            background-color: #cffafe;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+        }
+
+        .example {
+            background-color: #ecf0f1;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .example strong {
+            color: #2563eb;
+        }
+
+        .code-section {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .code-section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .code-section textarea {
+            width: 100%;
+            min-height: 500px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            background-color: #282c34;
+            color: #2563eb;
+        }
+
+        .test-section {
+            margin: 20px 0;
+        }
+
+        .test-section h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .test-case {
+            background-color: #e8f4f8;
+            border-left: 4px solid #2563eb;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-test {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-test:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .rules-box {
+            background-color: #cffafe;
+            border: 2px solid #2563eb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .rules-box strong {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>🎨 Fase 9: Pintura Automática 🎨</h1>
+            <p>Implemente o algoritmo de Flood Fill (balde de tinta)</p>
+        </div>
+
+        <div class="content">
+
+            <div class="description">
+
+                <h2>📝 Enunciado Detalhado</h2>
+
+                <p>
+                    Você recebeu uma <strong>matriz representando pixels de uma imagem</strong>.
+                </p>
+
+                <p>
+                    Cada posição contém uma <strong>letra representando uma cor</strong>:
+                </p>
+
+                <h3>🎨 Cores da Imagem</h3>
+
+                <div class="code-block">
+                    "A" = Azul<br>
+                    "V" = Vermelho<br>
+                    "B" = Branco<br><br>
+                </div>
+
+                <p>
+                    O usuário informa:
+                </p>
+
+                <ul>
+                    <li><strong>linha inicial</strong> - início da pintura</li>
+                    <li><strong>coluna inicial</strong> - início da pintura</li>
+                    <li><strong>nova cor</strong> - cor a ser aplicada</li>
+                </ul>
+
+                <p>
+                    Seu programa deve trocar <strong>a cor inicial e todas as células conectadas horizontalmente e
+                        verticalmente</strong> (não diagonal).
+                </p>
+
+                <h3>🎯 Funções que devem ser implementadas</h3>
+
+                <div class="rules-box">
+                    <p><strong>1. validarPosicao(linha, coluna)</strong></p>
+                    <ul>
+                        <li>Valida se a posição está dentro da matriz (0-2)</li>
+                        <li>Retorna true se válida, false caso contrário</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>2. obterCor(linha, coluna)</strong></p>
+                    <ul>
+                        <li>Retorna a cor (letra) da posição informada</li>
+                        <li>Exemplo: obterCor(0, 0) pode retornar "A"</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>3. preencherFloodFill(linha, coluna, corOrigem, novaCorString)</strong></p>
+                    <ul>
+                        <li>Executa o algoritmo de flood fill usando fila ou pilha</li>
+                        <li>Pinta a posição atual com a nova cor</li>
+                        <li>Verifica os 4 vizinhos: cima, baixo, esquerda, direita</li>
+                        <li>Se o vizinho tem a cor original, adiciona à fila/pilha</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>4. aplicarPintura(linhaInicial, colunaInicial, novaCorString)</strong></p>
+                    <ul>
+                        <li>Função que inicia o flood fill</li>
+                        <li>Obtém a cor original na posição inicial</li>
+                        <li>Chama preencherFloodFill()</li>
+                    </ul>
+                </div>
+
+                <div class="rules-box">
+                    <p><strong>5. contarPixeisAlterados()</strong></p>
+                    <ul>
+                        <li>Retorna quantos pixels têm cor diferente da matriz original</li>
+                        <li>Serve para verificar se o algoritmo funcionou</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ Regras do Exercício</h3>
+
+                <ul>
+                    <li>Use <code>for</code> aninhados apenas para contarPixeisAlterados()</li>
+                    <li>Use <code>if</code> para validações de limites</li>
+                    <li>Não use métodos de array (map, filter, find, etc)</li>
+                    <li>Pinte apenas na horizontal e vertical (não diagonal)</li>
+                    <li>Verifique cada posição antes de acessá-la</li>
+                    <li><strong>💡 DICA: Use uma fila ou pilha para implementar o flood fill iterativamente</strong>
+                    </li>
+                </ul>
+
+            </div>
+
+            <div class="example">
+                <strong>Exemplo:</strong><br><br>
+
+                <strong>Antes:</strong><br>
+                [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]]<br><br>
+
+                <strong>Entrada:</strong><br>
+                linha = 0, coluna = 1, novaCor = "V"<br><br>
+
+                <strong>Resultado:</strong><br>
+                [["V", "V", "B"], ["V", "B", "B"], ["V", "V", "B"]]<br><br>
+
+                <strong>Explicação:</strong><br>
+                Começamos em [0, 1] que é "A".<br>
+                Pintamos "V" e adicionamos vizinhos à fila/pilha.<br>
+                [0, 0] é "A" → pintamos e o processamento continua.<br>
+                [1, 0] é "A" → pintamos e o processamento continua.<br>
+                [1, 1] é "B" → não pinta (cor diferente).
+            </div>
+
+            <div class="code-section">
+
+                <h3>💻 Implemente seu código:</h3>
+
+                <textarea id="userCode">// Matriz global (já preenchida)
+let matriz = [
+  ["A", "A", "B"],
+  ["A", "B", "B"],
+  ["V", "V", "B"]
+];
+
+// Matriz para rastrear pixels originais
+let matrizOriginal = [
+  ["A", "A", "B"],
+  ["A", "B", "B"],
+  ["V", "V", "B"]
+];
+
+// 1
+function validarPosicao(linha, coluna) {
+
+}
+
+// 2
+function obterCor(linha, coluna) {
+
+}
+
+// 3
+function preencherFloodFill(linha, coluna, corOrigem, novaCorString) {
+
+}
+
+// 4
+function aplicarPintura(linhaInicial, colunaInicial, novaCorString) {
+
+}
+
+// 5
+function contarPixeisAlterados() {
+
+}</textarea>
+
+            </div>
+
+            <div class="test-section">
+                <h3>🧪 Testes:</h3>
+
+                <div class="test-case">Test 1: Validar posição válida</div>
+                <div class="test-case">Test 2: Rejeitar posição inválida</div>
+                <div class="test-case">Test 3: Obter cor corretamente</div>
+                <div class="test-case">Test 4: Flood fill simples (1 célula)</div>
+                <div class="test-case">Test 5: Flood fill completo (múltiplas células)</div>
+                <div class="test-case">Test 6: Contar pixels alterados</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn-test" onclick="testarCodigo()">▶ Testar Código</button>
+                <button class="btn-submit" onclick="enviarFase()">✓ Enviar Solução</button>
+            </div>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const testCases = [
+
+            {
+                descricao: "Validar posição válida",
+                setup: () => {
+                    matriz = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        const resultado = validarPosicao(0, 0) && validarPosicao(2, 2) && validarPosicao(1, 1);
+                        return {
+                            sucesso: resultado === true,
+                            esperado: true,
+                            obtido: resultado
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: true,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Rejeitar posição inválida",
+                setup: () => {
+                    matriz = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        const resultado = validarPosicao(3, 0) && validarPosicao(-1, 2) && validarPosicao(2, 3);
+                        return {
+                            sucesso: resultado === false,
+                            esperado: true,
+                            obtido: resultado
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: true,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Obter cor corretamente",
+                setup: () => {
+                    matriz = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        const r1 = obterCor(0, 0) === "A";
+                        const r2 = obterCor(0, 2) === "B";
+                        const r3 = obterCor(2, 0) === "V";
+                        return {
+                            sucesso: r1 && r2 && r3,
+                            esperado: true,
+                            obtido: `${obterCor(0, 0)}, ${obterCor(0, 2)}, ${obterCor(2, 0)}`
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: true,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Flood fill simples (1 célula)",
+                setup: () => {
+                    matriz = [["A", "V", "B"], ["V", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "V", "B"], ["V", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        aplicarPintura(0, 0, "V");
+                        return {
+                            sucesso: matriz[0][0] === "V",
+                            esperado: "V",
+                            obtido: matriz[0][0] || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: "V",
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Flood fill completo (múltiplas células)",
+                setup: () => {
+                    matriz = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        aplicarPintura(0, 0, "V");
+                        const verificacoes =
+                            matriz[0][0] === "V" &&
+                            matriz[0][1] === "V" &&
+                            matriz[1][0] === "V" &&
+                            matriz[0][2] === "B" &&
+                            matriz[1][1] === "B";
+                        return {
+                            sucesso: verificacoes,
+                            esperado: "preencher adjacentes apenas",
+                            obtido: `[${matriz[0][0]}, ${matriz[0][1]}, ${matriz[1][0]}]`
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: "preencher adjacentes apenas",
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            },
+
+            {
+                descricao: "Contar pixels alterados",
+                setup: () => {
+                    matriz = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                    matrizOriginal = [["A", "A", "B"], ["A", "B", "B"], ["V", "V", "B"]];
+                },
+                teste: () => {
+                    try {
+                        aplicarPintura(0, 0, "V");
+                        const contador = contarPixeisAlterados();
+                        return {
+                            sucesso: contador === 3,
+                            esperado: 3,
+                            obtido: contador || "função não implementada"
+                        };
+                    } catch (e) {
+                        return {
+                            sucesso: false,
+                            esperado: 3,
+                            obtido: `Erro: ${e.message}`
+                        };
+                    }
+                }
+            }
+
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const savedCode = sessionStorage.getItem('fase9_code');
+
+            if (savedCode) {
+                document.getElementById('userCode').value = savedCode;
+            }
+        });
+
+        document.getElementById('userCode').addEventListener('input', function () {
+            sessionStorage.setItem('fase9_code', this.value);
+        });
+
+        function testarCodigo() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const codigoTratado = userCode
+                    .replace(/let\s+matriz\s*=\s*\[[\s\S]*?\];/g, '')
+                    .replace(/let\s+matrizOriginal\s*=\s*\[[\s\S]*?\];/g, '');
+
+                eval(codigoTratado);
+
+                window.validarPosicao = validarPosicao;
+                window.obterCor = obterCor;
+                window.preencherFloodFill = preencherFloodFill;
+                window.aplicarPintura = aplicarPintura;
+                window.contarPixeisAlterados = contarPixeisAlterados;
+
+                let passados = 0;
+                let falhas = [];
+
+                testCases.forEach((testCase, index) => {
+
+                    try {
+
+                        testCase.setup();
+
+                        const resultado = testCase.teste();
+
+                        if (resultado.sucesso) {
+                            passados++;
+                        } else {
+
+                            falhas.push(
+                                `Test ${index + 1}: ${testCase.descricao} → ` +
+                                `Esperado: ${resultado.esperado} | ` +
+                                `Obteve: ${resultado.obtido}`
+                            );
+
+                        }
+
+                    } catch (e) {
+
+                        falhas.push(
+                            `Test ${index + 1}: ${testCase.descricao} → Erro: ${e.message}`
+                        );
+
+                    }
+
+                });
+
+                if (falhas.length === 0) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        `✓ Excelente! Todos os ${passados} testes passaram!`;
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        `✗ ${passados}/${testCases.length} testes passaram.<br><br>` +
+                        falhas.map(f => `• ${f}`).join('<br>');
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML =
+                    `✗ Erro na sintaxe do código: ${e.message}`;
+
+            }
+
+        }
+
+        function enviarFase() {
+
+            const resultDiv = document.getElementById('result');
+            const userCode = document.getElementById('userCode').value;
+
+            try {
+
+                const codigoTratado = userCode
+                    .replace(/let\s+matriz\s*=\s*\[[\s\S]*?\];/g, '')
+                    .replace(/let\s+matrizOriginal\s*=\s*\[[\s\S]*?\];/g, '');
+
+                eval(codigoTratado);
+
+                window.validarPosicao = validarPosicao;
+                window.obterCor = obterCor;
+                window.preencherFloodFill = preencherFloodFill;
+                window.aplicarPintura = aplicarPintura;
+                window.contarPixeisAlterados = contarPixeisAlterados;
+
+                let todosPassaram = true;
+
+                for (const testCase of testCases) {
+
+                    try {
+
+                        testCase.setup();
+
+                        const resultado = testCase.teste();
+
+                        if (!resultado.sucesso) {
+                            todosPassaram = false;
+                            break;
+                        }
+
+                    } catch (e) {
+
+                        todosPassaram = false;
+                        break;
+
+                    }
+
+                }
+
+                if (todosPassaram) {
+
+                    resultDiv.className = 'result success';
+
+                    resultDiv.innerHTML =
+                        '✓✓✓ Fase 9 Completa! Sistema de pintura flood fill funcionando perfeitamente! 🎨';
+
+                    setTimeout(() => {
+
+                        parent.completarFase(9);
+                        parent.window.game.closePhaseModal();
+
+                    }, 1500);
+
+                } else {
+
+                    resultDiv.className = 'result error';
+
+                    resultDiv.innerHTML =
+                        '✗ Revise seu código! Nem todos os testes passaram.';
+
+                }
+
+            } catch (e) {
+
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `✗ Erro: ${e.message}`;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
