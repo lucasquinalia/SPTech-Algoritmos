@@ -12,21 +12,53 @@
     <br><br>
     <button onclick="adicionar()">Adicionar Frase</button>
     <button onclick="construir()">Construir Índice</button>
+    <p id="p_indice"></p>
+    <p>Digite uma frase para ser buscada:</p>
+    <input type="text" id="ipt_busca">
+    <br><br>
+    <button onclick="buscar()">Buscar</button>
+    <p id="p_busca"></p>
 </body>
 </html>
 <script>
-    function adicionar() {
+    let frases = [];
+    let indice = {};
 
+    function adicionar() {
+        frases.push(ipt_frase.value);
     }
 
     function construir() {
-        
+        indice = {};
+
+        frases.forEach((fraseElement, fraseIndex) => {
+            let palavras = fraseElement.split(` `);
+
+            palavras.forEach(palavraElement => {
+                if (palavraElement in indice) {
+                    indice[palavraElement].aparicoes[indice[palavraElement].aparicoes.length] = fraseIndex;
+                } else {
+                    indice[palavraElement] = { aparicoes: [fraseIndex] }
+                }
+            })
+        })
+
+        let chaves = Object.keys(indice);
+
+        p_indice.innerHTML = ``;
+
+        chaves.forEach((element, index) => {
+            p_indice.innerHTML += `${element} → frases [${indice[chaves[index]].aparicoes}]<br>`;
+        })
+    }
+
+    function buscar() {
+        let busca = ipt_busca.value;
+
+        if (busca in indice) {
+            p_busca.innerHTML = `A palavra ${busca} aparece nas frases [${indice[busca].aparicoes}]`;
+        } else {
+            p_busca.innerHTML = `A palavra ${busca} não aparece em nenhuma frase`;
+        }
     }
 </script>
-Ao clicar em Construir Índice, monte um HashMap onde cada chave é uma palavra e o valor é um array com os índices das frases em que ela aparece, exibindo o resultado no formato:
-
-gato → frases [0, 2]
-late → frases [1, 2]
-dorme → frases [0]
-
-Adicione também um <input> de busca com botão Buscar: o usuário digita uma palavra e o sistema exibe em quais frases ela aparece.
